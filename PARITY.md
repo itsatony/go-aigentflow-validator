@@ -35,7 +35,38 @@ v0.26.0 (AIgentFlow v2.912.0), which adds catalogue sub-flows and partials: the 
 v0.27.0 (AIgentFlow v2.913.0), which adds assets: the flow-level `assets` key and three errors (below), then
 v0.28.0 (AIgentFlow v2.914.0), which makes the inline asset size and the asset count save-door findings of `asset_declaration_invalid` (below), then
 v0.29.0 (AIgentFlow v2.917.0), which counts the `EUROPE` residency code as EU-bound for `compliance_residency_unenforced` (below), then
-v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data` (below).
+v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data` (below), then
+v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below).
+
+> **v0.31.0 — two warnings for values that silently never arrive.** `specVersion` is `2.964.0`.
+>
+> 1. **`template_default_reversed`** (WARNING everywhere, never an error, never demoted). `default`
+>    takes the VALUE first. `default "fallback" .x` passes the literal as the value; a non-empty
+>    literal is never empty, so it is always the result and `.x` is never used. The walk is over the
+>    same `text/template` parse tree as `template_default_piped`, so a field `.query.default`, a
+>    variable `$default`, a string literal, a comment or plain text never match. It fires only when the
+>    first argument is a NON-EMPTY literal (a string other than `""`, a non-zero number, `true`) and the
+>    second is not a literal: `default "" .x`, `default 0 .x` and `default false .x` fall back to `.x`
+>    (emptiness as the reference's `defaultFunc`), and `default "a" "b"` is a constant, not this
+>    mistake. It is a warning, unlike its piped twin (an error), because the reference must not start
+>    refusing flows that run today. Spec: `templateDefaultReversed`.
+> 2. **`ai_step_param_unread`** (WARNING). An `ai://` step query key that the operation never reads
+>    (`user_message`, `system`, a top-level `content_parts`, `input` on embed) means the value never
+>    reaches the model, and nothing fails. Spec `aiStepParams`: `knownParams` is derived by the
+>    reference from its executor schema (declared parameters plus the ones it reads without
+>    publishing); a reference gate holds this block to its derivation. A key is read when it is
+>    known, ends in a `readSuffixes` entry (`<provider>_api_key`, `<provider>_base_url`), starts with
+>    `enginePrefix`, is a server-owned key or a removed agentic parameter (each refused by its own rule,
+>    so not reported twice). A `messageLevelParams` key (`content_parts`) is read only inside a
+>    `messages[]` entry, so at the top of the query it is warned with its hint. The `openOperations`
+>    (`audio`, whose transcription path passes unknown keys to the provider) are not judged. The
+>    operation is the executor URL's LAST path segment, as the reference reads it, so a templated
+>    provider is still judged. The suggestion names the key meant (`operationAliases` first, then
+>    `aliases`), or the generic advice. Scanned: a step's `query:` and a loop sub-step's `query:`.
+>
+> Both are mirrored in the JS port (package 0.41.0). Fixtures: `warn-template-default-reversed.yaml`,
+> `valid-template-default-reversed-lookalikes.yaml`, `warn-ai-step-param-unread.yaml`,
+> `valid-ai-step-params-read.yaml` (each control forbids its code).
 
 > **v0.30.0 — a step id may not name engine state (one new error).** `specVersion` is `2.940.0`.
 > A step's output is stored under its id in the mission's `.data` namespace, the same map the engine

@@ -194,6 +194,31 @@ type rawSpec struct {
 		MessageFormat string `json:"messageFormat"`
 		Suggestion    string `json:"suggestion"`
 	} `json:"templateDefaultPiped"`
+	// TemplateDefaultReversed feeds template_default_reversed (AIgentFlow v2.964.0):
+	// `default "literal" .x` passes the literal as the value, so it always renders.
+	TemplateDefaultReversed struct {
+		Code          string `json:"code"`
+		Function      string `json:"function"`
+		MessageFormat string `json:"messageFormat"`
+		Suggestion    string `json:"suggestion"`
+	} `json:"templateDefaultReversed"`
+	// AIStepParams feeds ai_step_param_unread (AIgentFlow v2.964.0): the query keys
+	// an ai:// step's operation reads, derived by the reference from its executor
+	// schema; anything else never reaches the model.
+	AIStepParams struct {
+		Code                  string                       `json:"code"`
+		Scheme                string                       `json:"scheme"`
+		OpenOperations        []string                     `json:"openOperations"`
+		KnownParams           []string                     `json:"knownParams"`
+		MessageLevelParams    map[string]string            `json:"messageLevelParams"`
+		ReadSuffixes          []string                     `json:"readSuffixes"`
+		EnginePrefix          string                       `json:"enginePrefix"`
+		Aliases               map[string]string            `json:"aliases"`
+		OperationAliases      map[string]map[string]string `json:"operationAliases"`
+		MessageFormat         string                       `json:"messageFormat"`
+		AliasSuggestionFormat string                       `json:"aliasSuggestionFormat"`
+		GenericSuggestion     string                       `json:"genericSuggestion"`
+	} `json:"aiStepParams"`
 	// HumanAnswerField feeds human_answer_field (AIgentFlow v2.878.0): the key set
 	// every human answer door commits, what makes a top-level step a human answer
 	// step, and the finding texts (%q is strconv.Quote, as in the reference).
@@ -363,6 +388,9 @@ var (
 	// serverOwnedQueryKeys are the executor parameters only the server's
 	// credential resolver may set; a step query naming one is refused.
 	serverOwnedQueryKeys set
+	// aiStepKnownParams / aiStepOpenOperations feed ai_step_param_unread.
+	aiStepKnownParams    set
+	aiStepOpenOperations set
 
 	// removedSchemes / removedAIParams are the executor schemes and ai:// query
 	// keys AIgentFlow no longer runs.
@@ -451,6 +479,8 @@ func init() {
 	processingLoopSubStepTypes = newSet(spec.ProcessingOperations.LoopSubStepTypes)
 	processingOpenKeyTypes = newSet(spec.ProcessingOperations.OpenKeyTypes)
 	serverOwnedQueryKeys = newSet(spec.ServerOwnedQueryKeys.Keys)
+	aiStepKnownParams = newSet(spec.AIStepParams.KnownParams)
+	aiStepOpenOperations = newSet(spec.AIStepParams.OpenOperations)
 	functionOperations = newSet(spec.FunctionOperations.Operations)
 	atlasCapabilityRefRe = regexp.MustCompile(spec.AtlasExecutor.CapabilityRefPattern)
 	catalogSegmentRe = regexp.MustCompile(spec.CatalogFlow.SegmentPattern)

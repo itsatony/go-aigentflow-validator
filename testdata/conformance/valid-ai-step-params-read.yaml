@@ -1,0 +1,49 @@
+aigentflow_version: '2.0.0'
+name: ai-step-params-read
+version: '1.0.0'
+description: >-
+  Keys the ai:// executor reads must never raise ai_step_param_unread: declared
+  parameters, a provider-keyed api key and base url, an engine-internal _ key,
+  the open audio operation (it passes unknown keys to the provider), a templated
+  provider, and a non-ai executor carrying the same unknown key.
+start: chat
+steps:
+  chat:
+    executor: ai://openai/chat
+    query:
+      model: m
+      prompt: 'p'
+      system_prompt: 's'
+      temperature: 0.2
+      max_tokens: 50
+      region: eu
+      openai_api_key: '{{ .query.key }}'
+      openai_base_url: 'https://example.invalid'
+      _internal: 1
+    next:
+      default: embed
+  embed:
+    executor: ai://openai/embed
+    query:
+      input_text: 'x'
+    next:
+      default: transcribe
+  transcribe:
+    executor: ai://assemblyai/audio
+    query:
+      audio_url: 'https://example.invalid/a.mp3'
+      auto_chapters: true
+    next:
+      default: dynamic
+  dynamic:
+    executor: 'ai://{{ .query.provider }}/chat'
+    query:
+      prompt: 'p'
+    next:
+      default: log
+  log:
+    executor: function://utils/log
+    query:
+      user_message: 'not an ai:// step'
+    next:
+      default: null

@@ -479,6 +479,13 @@ var conformanceCases = []conformanceCase{
 		forbidWarningCodes: []string{codeTemplateDefaultPiped, codeTemplateSyntax},
 		forbidErrorCodes:   []string{codeTemplateDefaultPiped},
 	},
+	// v0.31.0 (AIgentFlow v2.964.0): template_default_reversed and ai_step_param_unread,
+	// WARNINGS everywhere; each control forbids its code, because a warning never changes
+	// the verdict and a false positive is the whole risk.
+	{file: "warn-template-default-reversed.yaml", valid: true, wantWarningCodes: []string{codeTemplateDefaultReversed}, forbidErrorCodes: []string{codeTemplateDefaultReversed}},
+	{file: "valid-template-default-reversed-lookalikes.yaml", valid: true, forbidWarningCodes: []string{codeTemplateDefaultReversed, codeTemplateDefaultPiped}},
+	{file: "warn-ai-step-param-unread.yaml", valid: true, wantWarningCodes: []string{codeAIStepParamUnread}, forbidErrorCodes: []string{codeAIStepParamUnread}},
+	{file: "valid-ai-step-params-read.yaml", valid: true, forbidWarningCodes: []string{codeAIStepParamUnread}},
 	// v0.24.0 (AIgentFlow v2.878.0): human_answer_field, a WARNING everywhere (also
 	// inside a loop body, never an error). The control forbids the code: a warning
 	// never changes the verdict, and a false positive on a correct read is the risk.

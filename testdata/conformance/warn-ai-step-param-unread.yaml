@@ -1,0 +1,38 @@
+aigentflow_version: '2.0.0'
+name: ai-step-param-unread
+version: '1.0.0'
+description: >-
+  ai:// step keys no operation reads: user_message (the key meant is prompt),
+  system (system_prompt), content_parts at the top of the query (it is read only
+  inside a messages entry), input on embed (input_text), and the same in a loop
+  sub-step. Each is a WARNING (ai_step_param_unread), never an error.
+start: chat
+steps:
+  chat:
+    executor: ai://openai/chat
+    query:
+      model: m
+      user_message: 'hello'
+      system: 'be brief'
+      content_parts:
+        - type: text
+          text: 'hi'
+    next:
+      default: embed
+  embed:
+    executor: ai://openai/embed
+    query:
+      input: 'text to embed'
+    next:
+      default: looper
+  looper:
+    loop:
+      while: 'false'
+      max_iterations: 2
+      steps:
+        - id: ask
+          executor: ai://openai/chat
+          query:
+            user_message: 'again'
+    next:
+      default: null
