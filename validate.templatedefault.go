@@ -101,3 +101,109 @@ func commandCallsFunction(cmd *parse.CommandNode, name string) bool {
 	ident, ok := cmd.Args[0].(*parse.IdentifierNode)
 	return ok && ident.Ident == name
 }
+
+// reversedDefaultCalls returns the source text of every `default` call whose
+// first argument is a non-empty literal and whose second is not a literal
+// (template_default_reversed; reference: reversedDefaultCalls, AIgentFlow
+// v2.964.0, aigentflow#585). `default "fallback" .x` passes the literal as the
+// VALUE; a non-empty literal is never empty, so it is always the result. The
+// emptiness of the literal mirrors the reference's defaultFunc: "" , 0 and false
+// fall back, so `default "" .x` (which renders .x) is not this mistake.
+func reversedDefaultCalls(tmpl *template.Template) []string {
+	if tmpl == nil {
+		return nil
+	}
+	found := map[string]struct{}{}
+	for _, t := range tmpl.Templates() {
+		if t.Tree == nil || t.Tree.Root == nil {
+			continue
+		}
+		walkTemplateCommands(t.Tree.Root, func(cmd *parse.CommandNode) {
+			if !commandCallsFunction(cmd, spec.TemplateDefaultReversed.Function) || len(cmd.Args) != templateDefaultCallArity {
+				return
+			}
+			if literalIsNonEmpty(cmd.Args[1]) && !isTemplateLiteral(cmd.Args[2]) {
+				found[cmd.String()] = struct{}{}
+			}
+		})
+	}
+	out := make([]string, 0, len(found))
+	for call := range found {
+		out = append(out, call)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// templateDefaultCallArity is `default`, the value and the fallback.
+const templateDefaultCallArity = 3
+
+func walkTemplateCommands(node parse.Node, visit func(*parse.CommandNode)) {
+	switch n := node.(type) {
+	case *parse.ListNode:
+		if n == nil {
+			return
+		}
+		for _, child := range n.Nodes {
+			walkTemplateCommands(child, visit)
+		}
+	case *parse.ActionNode:
+		walkTemplateCommands(n.Pipe, visit)
+	case *parse.IfNode:
+		walkTemplateCommandsBranch(&n.BranchNode, visit)
+	case *parse.RangeNode:
+		walkTemplateCommandsBranch(&n.BranchNode, visit)
+	case *parse.WithNode:
+		walkTemplateCommandsBranch(&n.BranchNode, visit)
+	case *parse.TemplateNode:
+		walkTemplateCommands(n.Pipe, visit)
+	case *parse.PipeNode:
+		if n == nil {
+			return
+		}
+		for _, cmd := range n.Cmds {
+			visit(cmd)
+			for _, arg := range cmd.Args {
+				walkTemplateCommands(arg, visit)
+			}
+		}
+	case *parse.ChainNode:
+		walkTemplateCommands(n.Node, visit)
+	}
+}
+
+func walkTemplateCommandsBranch(b *parse.BranchNode, visit func(*parse.CommandNode)) {
+	walkTemplateCommands(b.Pipe, visit)
+	walkTemplateCommands(b.List, visit)
+	if b.ElseList != nil {
+		walkTemplateCommands(b.ElseList, visit)
+	}
+}
+
+func literalIsNonEmpty(node parse.Node) bool {
+	switch n := node.(type) {
+	case *parse.StringNode:
+		return n.Text != ""
+	case *parse.NumberNode:
+		switch {
+		case n.IsInt:
+			return n.Int64 != 0
+		case n.IsUint:
+			return n.Uint64 != 0
+		case n.IsFloat:
+			return n.Float64 != 0
+		}
+		return true
+	case *parse.BoolNode:
+		return n.True
+	}
+	return false
+}
+
+func isTemplateLiteral(node parse.Node) bool {
+	switch node.(type) {
+	case *parse.StringNode, *parse.NumberNode, *parse.BoolNode, *parse.NilNode:
+		return true
+	}
+	return false
+}

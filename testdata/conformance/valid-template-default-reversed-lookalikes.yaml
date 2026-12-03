@@ -1,0 +1,22 @@
+aigentflow_version: '2.0.0'
+name: template-default-reversed-lookalikes
+version: '1.0.0'
+description: >-
+  Correct and harmless `default` calls must never raise
+  template_default_reversed: value first, two fields, an EMPTY literal first
+  (it falls back, so .x renders), a zero and false first, two literals, a field
+  or variable named default.
+start: s
+steps:
+  s:
+    executor: function://utils/log
+    query:
+      value_first: '{{ default .query.x "fallback" }}'
+      two_fields: '{{ default .query.x .query.y }}'
+      empty_first: '{{ default "" .query.x }}'
+      zero_first: '{{ default 0 .query.n }}'
+      false_first: '{{ default false .query.flag }}'
+      two_literals: '{{ default "a" "b" }}'
+      field_named_default: '{{ .query.default }}'
+    next:
+      default: null

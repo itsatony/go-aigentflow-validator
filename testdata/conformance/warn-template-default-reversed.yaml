@@ -1,0 +1,27 @@
+aigentflow_version: '2.0.0'
+name: template-default-reversed
+version: '1.0.0'
+description: >-
+  `default "literal" .x` passes the literal as the VALUE; a non-empty literal is
+  never empty, so it always renders. A WARNING (template_default_reversed) at the
+  top level and inside a loop body, never an error.
+start: s
+steps:
+  s:
+    executor: function://utils/log
+    query:
+      message: '{{ default "fallback" .query.x }}'
+      count: '{{ default 5 .query.n }}'
+    next:
+      default: looper
+  looper:
+    loop:
+      while: 'false'
+      max_iterations: 2
+      steps:
+        - id: body
+          executor: function://utils/log
+          query:
+            message: '{{ default "n/a" .query.y }}'
+    next:
+      default: null

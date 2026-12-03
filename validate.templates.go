@@ -177,6 +177,14 @@ func (w templateWalker) check(value, field string) {
 		for _, issue := range humanAnswerFieldIssues(field, w.stepID, parsed, w.humanSteps) {
 			w.iss.warn(issue)
 		}
+		// template_default_reversed (AIgentFlow v2.964.0): a WARNING wherever it is.
+		for _, call := range reversedDefaultCalls(parsed) {
+			w.iss.warn(Issue{
+				Field: field, Code: spec.TemplateDefaultReversed.Code, StepID: w.stepID,
+				Message:    fmt.Sprintf(spec.TemplateDefaultReversed.MessageFormat, call),
+				Suggestion: spec.TemplateDefaultReversed.Suggestion,
+			})
+		}
 	}
 	for _, problem := range problems {
 		if problem.isFunctionError {
