@@ -1,0 +1,33 @@
+aigentflow_version: '2.0.0'
+name: human-answer-field-messenger-reads
+version: '1.0.0'
+description: >-
+  Reads of a messenger answer's committed keys (response, platform, prompt_type,
+  slack_user_id, slack_user_name) and of a send step's own fields (it does not
+  wait) must never raise human_answer_field.
+start: ask
+steps:
+  ask:
+    executor: messenger://notify/prompt
+    query:
+      prompt: 'name?'
+      message: 'please answer'
+    post_processing:
+      - data.set:
+          answer: '{{ .step.response.response }}'
+          via: '{{ .step.response.platform }}'
+    next:
+      default: notify
+  notify:
+    executor: messenger://slack/send
+    query:
+      message: 'thanks {{ .data.ask.response }} ({{ .data.ask.prompt_type }}, {{ .data.ask.slack_user_name }})'
+      channel_id: 'C1'
+    next:
+      default: use
+  use:
+    executor: function://utils/log
+    query:
+      message: '{{ .data.notify.message_id }} {{ .data.ask.slack_user_id }}'
+    next:
+      default: null

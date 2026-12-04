@@ -1,0 +1,25 @@
+aigentflow_version: '2.0.0'
+name: human-answer-field-messenger
+version: '1.0.0'
+description: >-
+  A messenger confirm step's answer REPLACES its parked output, so a later read of
+  a park-time key (token) and the step's own post_processing read of status render
+  "<no value>": human_answer_field, a WARNING, with the messenger advice.
+start: ask
+steps:
+  ask:
+    executor: messenger://slack/confirm
+    query:
+      prompt: 'ok?'
+      channel_id: 'C1'
+    post_processing:
+      - data.set:
+          own: '{{ .step.response.status }}'
+    next:
+      default: use
+  use:
+    executor: function://utils/log
+    query:
+      message: '{{ .data.ask.token }}'
+    next:
+      default: null
