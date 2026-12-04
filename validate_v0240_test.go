@@ -162,9 +162,17 @@ func TestHumanAnswerSteps(t *testing.T) {
 		"f": doc{"executor": "async://external/rest/x"},
 		"g": doc{"executor": "ASYNC://human/prompt/text"},
 		"h": doc{"loop": doc{"steps": []any{doc{"id": "x", "executor": "async://human/prompt/text"}}}},
+		// v0.32.0: messenger prompt / confirm / choice wait for an answer; send does not.
+		"m1": doc{"executor": "messenger://slack/confirm"},
+		"m2": doc{"executor": "messenger://notify/prompt"},
+		"m3": doc{"executor": "messenger://slack/choice"},
+		"m4": doc{"executor": "messenger://slack/send"},
 	}}
-	got := humanAnswerSteps(flow)
-	if want := map[string]bool{"a": true, "e": true}; !reflect.DeepEqual(got, want) {
+	got := map[string]bool{}
+	for id := range humanAnswerSteps(flow) {
+		got[id] = true
+	}
+	if want := map[string]bool{"a": true, "e": true, "m1": true, "m2": true, "m3": true}; !reflect.DeepEqual(got, want) {
 		t.Errorf("human steps %v, want %v", got, want)
 	}
 }

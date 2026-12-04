@@ -69,7 +69,7 @@ type templateWalker struct {
 	stats      *templateStats
 	opts       Options
 	demote     bool
-	humanSteps map[string]bool
+	humanSteps map[string]answerKind
 }
 
 // walk visits every string leaf of an arbitrary value, mirroring the

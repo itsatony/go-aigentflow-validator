@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.964.0",
+  "specVersion": "2.966.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -1240,7 +1240,23 @@
     "answerKeys": ["response", "comments", "timed_out"],
     "dataMessageFormat": "step %q reads `.data.%s.%s`, but %q is a human step and its answer is `.data.%s.response`; `%s` renders \"<no value>\"",
     "stepMessageFormat": "human step %q reads `.step.response.%s`, but its answer is `.step.response.response`; `%s` renders \"<no value>\"",
-    "suggestionFormat": "Did you mean `%s`? A person's answer is committed as `response` (with `comments` when they wrote one, and `timed_out` when a default_response was applied), never as `content`, `text` or `answer`."
+    "suggestionFormat": "Did you mean `%s`? A person's answer is committed as `response` (with `comments` when they wrote one, and `timed_out` when a default_response was applied), never as `content`, `text` or `answer`.",
+    "messengerAnswer": {
+      "scheme": "messenger",
+      "operations": [
+        "choice",
+        "confirm",
+        "prompt"
+      ],
+      "answerKeys": [
+        "platform",
+        "prompt_type",
+        "response",
+        "slack_user_id",
+        "slack_user_name"
+      ],
+      "suggestionFormat": "Did you mean `%s`? A messenger answer is committed as `response` (with `prompt_type`, `platform`, and for a Slack answer `slack_user_id` and `slack_user_name`); the parked fields (`token`, `callback_url`, `message_id`, …) are gone once the person answers."
+    }
   },
   "complianceResidency": {
     "$comment": "compliance_residency_unenforced (WARNING, never an error; needs no catalogue). When compliance.residency is non-empty and every code (trimmed, upper-cased) is in euResidencyCodes, each top-level step and loop sub-step whose executor starts with aiProtocol+protocolSeparator warns when its provider (literal, lower-cased; skipped when empty or containing templateActionOpen) is in regionLaneProviders and the call is not pinned. Pinned = query region a non-empty string after trimming; OR enforce_region true (bool true or the strings in enforceRegionTrueStrings); OR the author named the endpoint: query <provider>+baseUrlParamSuffix a non-empty string after trimming, or executor_config.<provider>.base_url non-empty after trimming. The provider segment of ai://<provider>/<operation> exists only when a slash follows it. regionLaneProviders is the set of providers whose adapter routes on `region`; a provider outside it has no region lane and is never warned. Message, suggestion and site formats fill %s and %q (a Go-quoted string) in order; the message's last placeholder is the residency list as written, printed [A B]. Reference: validateResidencyEnforcement (validation.residency.go).",

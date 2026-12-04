@@ -489,6 +489,10 @@ var conformanceCases = []conformanceCase{
 	// v0.24.0 (AIgentFlow v2.878.0): human_answer_field, a WARNING everywhere (also
 	// inside a loop body, never an error). The control forbids the code: a warning
 	// never changes the verdict, and a false positive on a correct read is the risk.
+	// v0.32.0 (AIgentFlow v2.966.0): messenger prompt / confirm / choice steps are human
+	// answer steps too; their answer replaces the parked output.
+	{file: "warn-human-answer-field-messenger.yaml", valid: true, wantWarningCodes: []string{codeHumanAnswerField}, forbidErrorCodes: []string{codeHumanAnswerField}},
+	{file: "valid-human-answer-field-messenger-reads.yaml", valid: true, forbidWarningCodes: []string{codeHumanAnswerField}},
 	{file: "warn-human-answer-field-post-processing.yaml", valid: true, wantWarningCodes: []string{codeHumanAnswerField}, forbidErrorCodes: []string{codeHumanAnswerField}},
 	{file: "warn-human-answer-field-next-condition.yaml", valid: true, wantWarningCodes: []string{codeHumanAnswerField}, forbidErrorCodes: []string{codeHumanAnswerField}},
 	{file: "warn-human-answer-field-data-read.yaml", valid: true, wantWarningCodes: []string{codeHumanAnswerField}, forbidErrorCodes: []string{codeHumanAnswerField}},

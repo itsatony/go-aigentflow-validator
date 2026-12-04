@@ -36,7 +36,19 @@ v0.27.0 (AIgentFlow v2.913.0), which adds assets: the flow-level `assets` key an
 v0.28.0 (AIgentFlow v2.914.0), which makes the inline asset size and the asset count save-door findings of `asset_declaration_invalid` (below), then
 v0.29.0 (AIgentFlow v2.917.0), which counts the `EUROPE` residency code as EU-bound for `compliance_residency_unenforced` (below), then
 v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data` (below), then
-v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below).
+v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below), then
+v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below).
+
+> **v0.32.0 — a messenger answer is read only under its answer keys (no new code).** `specVersion` is
+> `2.966.0`. A messenger step that waits for a person (`messenger://<driver>/prompt|confirm|choice`, the
+> operation being the URL's LAST path segment as the reference reads it) commits the person's answer,
+> which REPLACES the parked output: afterwards only `response`, `prompt_type`, `platform`,
+> `slack_user_id`, `slack_user_name` exist, and a read of a park-time key (`token`, `callback_url`,
+> `status`, `message_id`, …) renders "<no value>". Such steps are now human answer steps for
+> `human_answer_field` (WARNING, same two findings and scope as for `async://human`), with their own
+> key set and advice: spec `humanAnswerField.messengerAnswer` (`scheme`, `operations`, `answerKeys`,
+> `suggestionFormat`). A `send` step does not wait and keeps its own fields. Fixtures:
+> `warn-human-answer-field-messenger.yaml` and the control `valid-human-answer-field-messenger-reads.yaml`.
 
 > **v0.31.0 — two warnings for values that silently never arrive.** `specVersion` is `2.964.0`.
 >

@@ -230,6 +230,14 @@ type rawSpec struct {
 		DataMessageFormat string   `json:"dataMessageFormat"`
 		StepMessageFormat string   `json:"stepMessageFormat"`
 		SuggestionFormat  string   `json:"suggestionFormat"`
+		// MessengerAnswer extends human answer steps to messenger prompt / confirm /
+		// choice steps (AIgentFlow v2.966.0): their answer replaces the parked output.
+		MessengerAnswer struct {
+			Scheme           string   `json:"scheme"`
+			Operations       []string `json:"operations"`
+			AnswerKeys       []string `json:"answerKeys"`
+			SuggestionFormat string   `json:"suggestionFormat"`
+		} `json:"messengerAnswer"`
 	} `json:"humanAnswerField"`
 	// CatalogFlow feeds the catalogue sub-flow and partial rules (v0.26.0, AIgentFlow 2.912.0).
 	CatalogFlow catalogFlowSpec `json:"catalogFlow"`

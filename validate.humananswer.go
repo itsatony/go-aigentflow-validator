@@ -30,19 +30,28 @@ import (
 // humanAnswerSteps is the set of top-level steps whose committed data is a
 // person's answer: an executor starting with the human prefix whose remainder
 // is non-empty and whose mode (the remainder's first `/` segment) parks.
-func humanAnswerSteps(flow doc) map[string]bool {
+func humanAnswerSteps(flow doc) map[string]answerKind {
 	steps := stepsOf(flow)
 	if steps == nil {
 		return nil
 	}
-	out := map[string]bool{}
+	human := answerKind{keys: spec.HumanAnswerField.AnswerKeys, suggestionFormat: spec.HumanAnswerField.SuggestionFormat}
+	messenger := answerKind{keys: spec.HumanAnswerField.MessengerAnswer.AnswerKeys, suggestionFormat: spec.HumanAnswerField.MessengerAnswer.SuggestionFormat}
+	out := map[string]answerKind{}
 	for id, raw := range steps {
 		step, ok := asRecord(raw)
 		if !ok {
 			continue
 		}
 		executor, ok := getString(step, keyExecutor)
-		if !ok || !strings.HasPrefix(executor, spec.HumanAnswerField.ExecutorPrefix) {
+		if !ok {
+			continue
+		}
+		if isMessengerAnswerStep(executor) {
+			out[id] = messenger
+			continue
+		}
+		if !strings.HasPrefix(executor, spec.HumanAnswerField.ExecutorPrefix) {
 			continue
 		}
 		rest := strings.TrimPrefix(executor, spec.HumanAnswerField.ExecutorPrefix)
@@ -50,14 +59,27 @@ func humanAnswerSteps(flow doc) map[string]bool {
 			continue
 		}
 		if !hasString(spec.HumanAnswerField.NonParkingModes, strings.Split(rest, "/")[0]) {
-			out[id] = true
+			out[id] = human
 		}
 	}
 	return out
 }
 
-func isHumanAnswerKey(key string) bool {
-	return hasString(spec.HumanAnswerField.AnswerKeys, key)
+// answerKind is what one answer step commits and how the finding advises.
+type answerKind struct {
+	keys             []string
+	suggestionFormat string
+}
+
+// isMessengerAnswerStep reports a messenger step that parks for a person's
+// answer (spec humanAnswerField.messengerAnswer; AIgentFlow v2.966.0): the
+// scheme, and an operation (the URL's last path segment, as the reference reads
+// it) in operations. Its answer REPLACES the parked output, so only answerKeys
+// exist afterwards.
+func isMessengerAnswerStep(executor string) bool {
+	scheme, operation, ok := aiStepSchemeOperation(executor)
+	return ok && scheme == spec.HumanAnswerField.MessengerAnswer.Scheme &&
+		hasString(spec.HumanAnswerField.MessengerAnswer.Operations, operation)
 }
 
 // hasString reports whether list holds want.
@@ -73,7 +95,7 @@ func hasString(list []string, want string) bool {
 // humanAnswerFieldIssues judges one parsed template at field, a template of
 // step stepID, against the flow's human steps. One finding per distinct
 // reference, ordered by message, as the reference orders them.
-func humanAnswerFieldIssues(field, stepID string, tmpl *template.Template, humanSteps map[string]bool) []Issue {
+func humanAnswerFieldIssues(field, stepID string, tmpl *template.Template, humanSteps map[string]answerKind) []Issue {
 	if tmpl == nil || len(humanSteps) == 0 {
 		return nil
 	}
@@ -83,25 +105,32 @@ func humanAnswerFieldIssues(field, stepID string, tmpl *template.Template, human
 		responseKey = "response"
 		minChain    = 3
 	)
-	ownAnswerSite := humanSteps[stepID] && isOwnStepResponseSite(field, stepID)
+	ownKind, ownIsAnswerStep := humanSteps[stepID]
+	ownAnswerSite := ownIsAnswerStep && isOwnStepResponseSite(field, stepID)
 	meant := map[string]string{}
+	advice := map[string]string{}
 	for _, t := range tmpl.Templates() {
 		if t.Tree == nil || t.Root == nil {
 			continue
 		}
 		walkRootFieldChains(t.Root, func(ident []string) {
-			if len(ident) < minChain || isHumanAnswerKey(ident[2]) {
+			if len(ident) < minChain {
 				return
 			}
-			switch {
-			case ident[0] == dataRoot && humanSteps[ident[1]]:
-				h, x := ident[1], ident[2]
-				meant[fmt.Sprintf(spec.HumanAnswerField.DataMessageFormat, stepID, h, x, h, h, x)] =
-					"." + dataRoot + "." + h + "." + responseKey
-			case ownAnswerSite && ident[0] == stepRoot && ident[1] == responseKey:
+			if ident[0] == dataRoot {
+				if kind, answerStep := humanSteps[ident[1]]; answerStep && !hasString(kind.keys, ident[2]) {
+					h, x := ident[1], ident[2]
+					m := fmt.Sprintf(spec.HumanAnswerField.DataMessageFormat, stepID, h, x, h, h, x)
+					meant[m] = "." + dataRoot + "." + h + "." + responseKey
+					advice[m] = kind.suggestionFormat
+				}
+				return
+			}
+			if ownAnswerSite && ident[0] == stepRoot && ident[1] == responseKey && !hasString(ownKind.keys, ident[2]) {
 				x := ident[2]
-				meant[fmt.Sprintf(spec.HumanAnswerField.StepMessageFormat, stepID, x, x)] =
-					"." + stepRoot + "." + responseKey + "." + responseKey
+				m := fmt.Sprintf(spec.HumanAnswerField.StepMessageFormat, stepID, x, x)
+				meant[m] = "." + stepRoot + "." + responseKey + "." + responseKey
+				advice[m] = ownKind.suggestionFormat
 			}
 		})
 	}
@@ -114,7 +143,7 @@ func humanAnswerFieldIssues(field, stepID string, tmpl *template.Template, human
 	for _, m := range messages {
 		out = append(out, Issue{
 			Field: field, Code: spec.HumanAnswerField.Code, StepID: stepID, Message: m,
-			Suggestion: fmt.Sprintf(spec.HumanAnswerField.SuggestionFormat, meant[m]),
+			Suggestion: fmt.Sprintf(advice[m], meant[m]),
 		})
 	}
 	return out
