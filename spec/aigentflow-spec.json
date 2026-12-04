@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.966.0",
+  "specVersion": "2.967.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -24,7 +24,6 @@
     "geocoding",
     "geovisualize",
     "getmd",
-    "here",
     "homeassistant",
     "hosting",
     "http",
@@ -287,6 +286,14 @@
     "flowKeyMessageFormat": "the flow-level key %q belonged to a removed agent surface and is no longer read",
     "suggestion": "Rebuild the step: a tool-using agent becomes nexus://agent/run (agent: \"@org/name\", prompt, capabilities); one tool becomes nexus://capability/<ref>; a plain prompt becomes ai://<provider>/chat or a prompt-only aiv://<org>/<name>. A nexus:// step acts as the person responsible for the run: who started it, who last saved its schedule or webhook trigger, or a flow:// child's parent. What cannot be converted: a run with no person (one started by a service or key that names nobody; share links no longer exist), and a step that needs an inline .exons spec, an arbitrary MCP server URL or signals. For those, start the flow from a person, a schedule or a trigger, or use a routine in Nexus"
   },
+  "excludedExecutors": {
+    "$comment": "Executors a legal ruling excludes (AIgentFlow v2.967.0: HERE Maps; TomTom is the only maps service). Their code is deleted in the reference; the scheme stays named so the step gets the replacement instead of unknown_executor_scheme. executor_excluded (ERROR): a step or loop sub-step whose executor scheme (text before '://', whitespace-trimmed, lower-cased) is a key of schemes; the suggestion is that key's value. A templated executor (containing templateActionOpen) is not judged. Such a step yields ONLY executor_excluded from the executor rules: no unknown_executor_scheme or executor-URL shape finding. Fields: steps.<id> and steps.<id>.loop.steps[<index>]. messageFormat fills %q with the step id as written in the finding (a loop sub-step as parent.child) and %s with the scheme. Tolerated on stored bytes (storedBytesTolerated): the reference loads a stored flow and refuses it at run start. Reference: aigentflow.excluded.executors.go.",
+    "code": "executor_excluded",
+    "messageFormat": "step %q uses %s://, which this platform may no longer call",
+    "schemes": {
+      "here": "HERE Maps is excluded on this platform; TomTom is the only maps service. Replace each here:// step with a nexus://capability step that calls one of the maps tools (address lookup, reverse lookup, routes, places), which run on TomTom"
+    }
+  },
   "removedSignalSurfaces": {
     "$comment": "AIgentFlow 2.834.0 removed agent signals and dynamic flow modification (DFM). Since 2.838.0 the orchestrator block is refused whole (removedOrchestratorSurfaces), so nothing inside it is judged here: no finding for its enable_signals, its tool lists or its triggers. signal_removed (ERROR): stepKey on a step or loop sub-step whose scheme is stepKeyScheme (field steps.<id> / steps.<id>.loop.steps[<index>]). flow_modification_removed (ERROR): flowModificationStepKey in a step's or loop sub-step's query (any scheme). Step keys are judged on map PRESENCE (null and false included). Steps skipped: templated executors, removed schemes (removedAgentSurfaces.removedSchemes) and the schemes in stepSkipSchemes (a flow:// query carries the CHILD's inputs). Per step at most one finding of each code. removed_key_ignored (WARNING, never an error): checkpoint.pre_dfm with any non-null value (AIgentFlow wrote it into stored flows itself); pre_dfm stays in knownKeys. Order: steps by id with loop sub-steps after their parent. Reference: aigentflow.removed.signalsurfaces.go.",
     "signalRemovedCode": "signal_removed",
@@ -352,7 +359,8 @@
       "signal_removed",
       "flow_modification_removed",
       "campaign_removed",
-      "orchestrator_removed"
+      "orchestrator_removed",
+      "executor_excluded"
     ]
   },
   "executorConfigEnvScopes": {

@@ -455,8 +455,13 @@ var conformanceCases = []conformanceCase{
 	// and the template_default_piped rule. Since v0.23.0 both ports carry the UNION
 	// of what each wrote: where the two had written different fixtures under one
 	// name, the JS port's keeps the name and this port's is the `-alt` one.
-	{file: "valid-executor-here.yaml", valid: true, forbidWarningCodes: []string{codeUnknownExecScheme}},
-	{file: "valid-executor-here-alt.yaml", valid: true, forbidWarningCodes: []string{codeUnknownExecScheme}},
+	// v0.33.0 (AIgentFlow v2.967.0): here:// is excluded by a legal ruling.
+	{file: "invalid-executor-excluded-here.yaml", valid: false,
+		wantErrorCodes: []string{codeExecutorExcluded}, forbidWarningCodes: []string{codeUnknownExecScheme}},
+	{file: "invalid-executor-excluded-loop-substep-case.yaml", valid: false,
+		wantErrorCodes: []string{codeExecutorExcluded}, forbidErrorCodes: []string{codeInvalidExecutorURL},
+		forbidWarningCodes: []string{codeUnknownExecScheme}},
+	{file: "valid-executor-excluded-not-refused.yaml", valid: true, forbidErrorCodes: []string{codeExecutorExcluded}},
 	{
 		file: "valid-strict-templates.yaml", valid: true,
 		forbidErrorCodes:   []string{codeUnknownYAMLKey, codeInvalidType, codeTemplateDefaultPiped},

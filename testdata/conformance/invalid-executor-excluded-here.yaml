@@ -1,9 +1,9 @@
 aigentflow_version: '2.0.0'
-name: executor-here
+name: invalid-executor-excluded-here
 version: '1.0.0'
 description: >-
-  The here:// map executor (geocode, reverse_geocode, route, places) is a known
-  scheme. No unknown_executor_scheme warning may appear.
+  here:// (HERE Maps) is excluded by a legal ruling: the step is refused as
+  executor_excluded with the TomTom advice, and is not also an unknown scheme.
 start: locate
 steps:
   locate:

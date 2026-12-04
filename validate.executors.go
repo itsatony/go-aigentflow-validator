@@ -32,7 +32,8 @@ func validateExecutors(flow doc, iss *issues) {
 			continue
 		}
 		if executor, isStr := iss.stringOf(step, keyExecutor, stepField(stepID)); isStr && executor != "" {
-			if !checkRemovedSurfaces(executor, get(step, keyQuery), stepField(stepID), stepID, stepID, iss) {
+			if !checkExcludedExecutor(executor, stepField(stepID), stepID, stepID, iss) &&
+				!checkRemovedSurfaces(executor, get(step, keyQuery), stepField(stepID), stepID, stepID, iss) {
 				checkExecutor(executor, stepField(stepID, keyExecutor), stepID, iss)
 			}
 			checkAtlasStep(executor, get(step, keyQuery), stepField(stepID), stepID, iss)
@@ -56,9 +57,11 @@ func validateExecutors(flow doc, iss *issues) {
 			if !isStr || executor == "" {
 				continue
 			}
-			if !checkRemovedSurfaces(executor, get(sub, keyQuery),
-				stepField(stepID, keyLoop, indexed(keySteps, i)),
-				subStepID(stepID, sub, i, iss), subStepID(stepID, sub, i, iss), iss) {
+			if !checkExcludedExecutor(executor, stepField(stepID, keyLoop, indexed(keySteps, i)),
+				subStepID(stepID, sub, i, iss), subStepID(stepID, sub, i, iss), iss) &&
+				!checkRemovedSurfaces(executor, get(sub, keyQuery),
+					stepField(stepID, keyLoop, indexed(keySteps, i)),
+					subStepID(stepID, sub, i, iss), subStepID(stepID, sub, i, iss), iss) {
 				checkExecutor(executor,
 					stepField(stepID, keyLoop, indexed(keySteps, i), keyExecutor),
 					subStepID(stepID, sub, i, iss), iss)
