@@ -37,7 +37,19 @@ v0.28.0 (AIgentFlow v2.914.0), which makes the inline asset size and the asset c
 v0.29.0 (AIgentFlow v2.917.0), which counts the `EUROPE` residency code as EU-bound for `compliance_residency_unenforced` (below), then
 v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data` (below), then
 v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below), then
-v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below).
+v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below), then
+v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below).
+
+> **v0.33.0 — an executor a legal ruling excludes (`executor_excluded`, ERROR).** `specVersion` is
+> `2.967.0`. HERE Maps is excluded (TomTom is the only maps service) and the reference deleted its
+> `here://` executor, so `here` leaves `executorSchemes`. A step or loop sub-step whose scheme
+> (trimmed, lower-cased; a templated executor is not judged) is a key of `excludedExecutors.schemes` is
+> refused with that key's advice, and is then NOT also `unknown_executor_scheme` or an executor-URL
+> finding. Field `steps.<id>` / `steps.<id>.loop.steps[<index>]`, message `messageFormat` with the step
+> id as written in the finding (a sub-step as `parent.child`). The code is in `storedBytesTolerated`:
+> a stored flow loads and is refused at run start. Fixtures: `invalid-executor-excluded-here.yaml`,
+> `invalid-executor-excluded-loop-substep-case.yaml`, the control
+> `valid-executor-excluded-not-refused.yaml` (the two `valid-executor-here*.yaml` fixtures are gone).
 
 > **v0.32.0 — a messenger answer is read only under its answer keys (no new code).** `specVersion` is
 > `2.966.0`. A messenger step that waits for a person (`messenger://<driver>/prompt|confirm|choice`, the

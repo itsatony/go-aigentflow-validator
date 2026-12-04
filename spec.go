@@ -96,6 +96,13 @@ type rawSpec struct {
 		FlowKeyMessageFormat string   `json:"flowKeyMessageFormat"`
 		Suggestion           string   `json:"suggestion"`
 	} `json:"removedAgentSurfaces"`
+	// ExcludedExecutors feeds executor_excluded (AIgentFlow v2.967.0): the
+	// schemes a legal ruling excludes, each with its replacement advice.
+	ExcludedExecutors struct {
+		Code          string            `json:"code"`
+		MessageFormat string            `json:"messageFormat"`
+		Schemes       map[string]string `json:"schemes"`
+	} `json:"excludedExecutors"`
 	// RemovedSignalSurfaces feeds signal_removed, flow_modification_removed and
 	// removed_key_ignored (AIgentFlow v2.834.0).
 	RemovedSignalSurfaces struct {
