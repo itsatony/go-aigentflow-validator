@@ -38,7 +38,17 @@ v0.29.0 (AIgentFlow v2.917.0), which counts the `EUROPE` residency code as EU-bo
 v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data` (below), then
 v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below), then
 v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below), then
-v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below).
+v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below), then
+v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below).
+
+> **v0.34.0 — a parallel branch that waits for a person (`parallel_branch_parks`, ERROR).** `specVersion` is
+> `2.971.0`. A parallel fan-out cannot wait for a branch that waits for a person or an external answer;
+> the reference refused it only when the fan-out was reached, so every run paid for the steps before it.
+> Now one finding per member of `next.parallel.steps` whose step parks by construction (spec
+> `parallelBranchParks`: an `async://human/` executor whose mode is not `announce`, a `wait` scheme, an
+> `async` executor on an `external` provider, a `messenger` prompt/confirm/choice), at
+> `steps.<parent>.next.parallel.steps[<index>]`. A templated executor is not judged. Tolerated on stored
+> bytes. Fixtures: `invalid-parallel-branch-parks.yaml`, the control `valid-parallel-branch-not-parking.yaml`.
 
 > **v0.33.0 — an executor a legal ruling excludes (`executor_excluded`, ERROR).** `specVersion` is
 > `2.967.0`. HERE Maps is excluded (TomTom is the only maps service) and the reference deleted its

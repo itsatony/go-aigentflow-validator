@@ -96,6 +96,20 @@ type rawSpec struct {
 		FlowKeyMessageFormat string   `json:"flowKeyMessageFormat"`
 		Suggestion           string   `json:"suggestion"`
 	} `json:"removedAgentSurfaces"`
+	// ParallelBranchParks feeds parallel_branch_parks (AIgentFlow v2.971.0): the
+	// executors that park by construction may not be a parallel branch.
+	ParallelBranchParks struct {
+		Code                       string   `json:"code"`
+		MessageFormat              string   `json:"messageFormat"`
+		Suggestion                 string   `json:"suggestion"`
+		HumanPrefix                string   `json:"humanPrefix"`
+		HumanNonParkingModes       []string `json:"humanNonParkingModes"`
+		ParkingSchemes             []string `json:"parkingSchemes"`
+		AsyncScheme                string   `json:"asyncScheme"`
+		AsyncParkingProviders      []string `json:"asyncParkingProviders"`
+		MessengerScheme            string   `json:"messengerScheme"`
+		MessengerParkingOperations []string `json:"messengerParkingOperations"`
+	} `json:"parallelBranchParks"`
 	// ExcludedExecutors feeds executor_excluded (AIgentFlow v2.967.0): the
 	// schemes a legal ruling excludes, each with its replacement advice.
 	ExcludedExecutors struct {

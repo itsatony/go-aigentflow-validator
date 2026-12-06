@@ -1,0 +1,44 @@
+aigentflow_version: '2.0.0'
+name: valid-parallel-branch-not-parking
+version: '1.0.0'
+description: >-
+  No false positive: an announcement, a messenger send and a templated executor
+  may be parallel branches, and a person-waiting step outside a fan-out is fine.
+start: ask
+steps:
+  ask:
+    executor: async://human/approval
+    query:
+      prompt: Start?
+    next:
+      default: fan
+  fan:
+    executor: function://data/create
+    query:
+      type: object
+      x: 1
+    next:
+      parallel:
+        steps: [tell, notify, dynamic]
+        rendezvous: join
+  tell:
+    executor: async://human/announce
+    query:
+      prompt: Starting now.
+  notify:
+    executor: messenger://slack/send
+    query:
+      message: Started.
+  dynamic:
+    executor: '{{ .query.step_executor }}'
+    query:
+      value: 1
+  join:
+    executor: function://data/create
+    query:
+      type: object
+      z: 3
+    next:
+      default: 'null'
+output:
+  - join

@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.967.0",
+  "specVersion": "2.971.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -294,6 +294,29 @@
       "here": "HERE Maps is excluded on this platform; TomTom is the only maps service. Replace each here:// step with a nexus://capability step that calls one of the maps tools (address lookup, reverse lookup, routes, places), which run on TomTom"
     }
   },
+  "parallelBranchParks": {
+    "$comment": "AIgentFlow v2.971.0. A parallel fan-out cannot wait for a branch that waits for a person or an external answer; the reference refuses it when the fan-out is reached and, since 2.971.0, at save. parallel_branch_parks (ERROR): one finding per member of a step's next.parallel.steps (in list order, steps in key order) whose member step exists and whose executor parks by construction. A templated executor (containing templateActionOpen) is not judged. An executor parks when (a) it starts with humanPrefix (exact, case-sensitive) and the first '/'-segment after it is not in humanNonParkingModes; or (b) it matches executorURLPattern and its scheme (group 1, case-sensitive) is in parkingSchemes; or the scheme is asyncScheme and the provider (group 2) is in asyncParkingProviders; or the scheme is messengerScheme and the first '/'-segment of the resource (group 3) is in messengerParkingOperations. Field steps.<parent>.next.parallel.steps[<index>], stepId the parent. messageFormat fills %q with the branch step id, then %q with the parent step id. Tolerated on stored bytes (storedBytesTolerated): a stored flow whose fan-out sits on a rarely-taken path runs for every other input. Reference: aigentflow.validation.parallelparks.go, its predicate executorParksByConstruction (aigentflow.flowengine.parallel.parking.go).",
+    "code": "parallel_branch_parks",
+    "messageFormat": "step %q waits for a person or an external answer, but it runs as a parallel branch of %q; a parallel fan-out cannot wait for it",
+    "suggestion": "Put the waiting step before the fan-out, or after its rendezvous",
+    "humanPrefix": "async://human/",
+    "humanNonParkingModes": [
+      "announce"
+    ],
+    "parkingSchemes": [
+      "wait"
+    ],
+    "asyncScheme": "async",
+    "asyncParkingProviders": [
+      "external"
+    ],
+    "messengerScheme": "messenger",
+    "messengerParkingOperations": [
+      "prompt",
+      "confirm",
+      "choice"
+    ]
+  },
   "removedSignalSurfaces": {
     "$comment": "AIgentFlow 2.834.0 removed agent signals and dynamic flow modification (DFM). Since 2.838.0 the orchestrator block is refused whole (removedOrchestratorSurfaces), so nothing inside it is judged here: no finding for its enable_signals, its tool lists or its triggers. signal_removed (ERROR): stepKey on a step or loop sub-step whose scheme is stepKeyScheme (field steps.<id> / steps.<id>.loop.steps[<index>]). flow_modification_removed (ERROR): flowModificationStepKey in a step's or loop sub-step's query (any scheme). Step keys are judged on map PRESENCE (null and false included). Steps skipped: templated executors, removed schemes (removedAgentSurfaces.removedSchemes) and the schemes in stepSkipSchemes (a flow:// query carries the CHILD's inputs). Per step at most one finding of each code. removed_key_ignored (WARNING, never an error): checkpoint.pre_dfm with any non-null value (AIgentFlow wrote it into stored flows itself); pre_dfm stays in knownKeys. Order: steps by id with loop sub-steps after their parent. Reference: aigentflow.removed.signalsurfaces.go.",
     "signalRemovedCode": "signal_removed",
@@ -360,7 +383,8 @@
       "flow_modification_removed",
       "campaign_removed",
       "orchestrator_removed",
-      "executor_excluded"
+      "executor_excluded",
+      "parallel_branch_parks"
     ]
   },
   "executorConfigEnvScopes": {
