@@ -269,6 +269,7 @@ const (
 	// v0.17.0 — AIgentFlow v2.833.0: the agent surfaces AIgentFlow removed.
 	codeExecutorRemoved     = "executor_removed"
 	codeExecutorExcluded    = "executor_excluded"
+	codeParallelBranchParks = "parallel_branch_parks"
 	codeAgenticParamRemoved = "agentic_param_removed"
 
 	// v0.18.0 — AIgentFlow v2.834.0 (signals + DFM) and v2.836.0 (campaigns).

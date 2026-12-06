@@ -1,0 +1,48 @@
+aigentflow_version: '2.0.0'
+name: invalid-parallel-branch-parks
+version: '1.0.0'
+description: >-
+  A parallel fan-out cannot wait for a branch that waits for a person or an
+  external answer: each such branch (human approval, messenger confirm, a wait,
+  an external callback) is refused at save as parallel_branch_parks.
+start: fan
+steps:
+  fan:
+    executor: function://data/create
+    query:
+      type: object
+      x: 1
+    next:
+      parallel:
+        steps: [quick, approve, confirm, pause, callback]
+        rendezvous: join
+  quick:
+    executor: function://data/create
+    query:
+      type: object
+      y: 2
+  approve:
+    executor: async://human/approval
+    query:
+      prompt: Approve?
+  confirm:
+    executor: messenger://slack/confirm
+    query:
+      message: Go ahead?
+  pause:
+    executor: wait://timer/until
+    query:
+      until: '2027-01-01T00:00:00Z'
+  callback:
+    executor: async://external/rest/x
+    query:
+      url: https://example.com/hook
+  join:
+    executor: function://data/create
+    query:
+      type: object
+      z: 3
+    next:
+      default: 'null'
+output:
+  - join

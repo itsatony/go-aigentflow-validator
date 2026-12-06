@@ -59,6 +59,7 @@ func validateParallel(par, steps doc, stepID string, iss *issues) {
 		memberPath := fmt.Sprintf("%s.%s", base, indexed(keySteps, i))
 		member, isStr := iss.stringAt(raw, memberPath)
 		if isStr && has(steps, member) {
+			checkParallelBranchParks(steps, member, memberPath, stepID, iss)
 			continue
 		}
 		iss.error(Issue{

@@ -462,6 +462,9 @@ var conformanceCases = []conformanceCase{
 		wantErrorCodes: []string{codeExecutorExcluded}, forbidErrorCodes: []string{codeInvalidExecutorURL},
 		forbidWarningCodes: []string{codeUnknownExecScheme}},
 	{file: "valid-executor-excluded-not-refused.yaml", valid: true, forbidErrorCodes: []string{codeExecutorExcluded}},
+	// v0.34.0 (AIgentFlow v2.971.0): a parallel branch that waits for a person is refused at save.
+	{file: "invalid-parallel-branch-parks.yaml", valid: false, wantErrorCodes: []string{codeParallelBranchParks}},
+	{file: "valid-parallel-branch-not-parking.yaml", valid: true, forbidErrorCodes: []string{codeParallelBranchParks}},
 	{
 		file: "valid-strict-templates.yaml", valid: true,
 		forbidErrorCodes:   []string{codeUnknownYAMLKey, codeInvalidType, codeTemplateDefaultPiped},
