@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.971.0",
+  "specVersion": "2.972.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -880,9 +880,7 @@
         "endpointParams": [
           "base_url"
         ],
-        "defaultEndpoints": [
-          "http://localhost:28081"
-        ],
+        "defaultEndpoints": [],
         "configApiKeyParam": "api_key",
         "configBaseUrlParam": "base_url",
         "implicitServerCredential": false,

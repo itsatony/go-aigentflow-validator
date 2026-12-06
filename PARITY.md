@@ -39,7 +39,16 @@ v0.30.0 (AIgentFlow v2.940.0), which adds one error, `reserved_step_id_flow_data
 v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_reversed` and `ai_step_param_unread` (below), then
 v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below), then
 v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below), then
-v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below).
+v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below), then
+v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below).
+
+> **v0.35.0 — deepr has no default endpoint (`credential_endpoint_unpaired`).** `specVersion` is
+> `2.972.0`. The reference stopped dialling `http://localhost:28081` long ago and sends a server
+> credential only to the deployment's configured endpoint, so at run time that old address is an
+> author's address like any other. The spec still listed it as the family's default, so a server key
+> beside it passed here and was refused at run time. `credentialEndpointPairing.families.deepr.defaultEndpoints`
+> is now empty: such a step warns. Fixture: `warn-credential-endpoint-retired-default.yaml`; the
+> counter-fixture's deepr step now uses the deployment variable.
 
 > **v0.34.0 — a parallel branch that waits for a person (`parallel_branch_parks`, ERROR).** `specVersion` is
 > `2.971.0`. A parallel fan-out cannot wait for a branch that waits for a person or an external answer;
