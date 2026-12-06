@@ -582,6 +582,8 @@ var conformanceCases = []conformanceCase{
 	{file: "warn-credential-endpoint-ai-executor-config.yaml", valid: true, wantWarningCodes: []string{codeCredentialEndpointUnpaired}},
 	{file: "warn-credential-endpoint-family-step-query.yaml", valid: true, wantWarningCodes: []string{codeCredentialEndpointUnpaired}},
 	{file: "warn-credential-endpoint-family-executor-config.yaml", valid: true, wantWarningCodes: []string{codeCredentialEndpointUnpaired}},
+	// v0.35.0 (AIgentFlow v2.972.0): deepr has no default endpoint, so its old localhost address is the author's.
+	{file: "warn-credential-endpoint-retired-default.yaml", valid: true, wantWarningCodes: []string{codeCredentialEndpointUnpaired}},
 	{
 		// v0.8.0 (AIgentFlow v2.819.0): the AigentChat executor is gone, so
 		// aigentchat:// is any unknown scheme: a warning, and no family judgement.
