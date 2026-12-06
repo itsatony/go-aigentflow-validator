@@ -1,0 +1,7 @@
+#!/bin/sh
+# The gate is local: GitHub Actions is off for this repository. This hook is what
+# makes "run the gate before you push" a fact rather than a sentence.
+# Bypass with `git push --no-verify` only when you genuinely mean to.
+set -e
+echo "pre-push: running the full gate (make ci-local)..."
+make ci-local

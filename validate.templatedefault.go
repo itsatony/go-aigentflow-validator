@@ -115,10 +115,12 @@ func reversedDefaultCalls(tmpl *template.Template) []string {
 	}
 	found := map[string]struct{}{}
 	for _, t := range tmpl.Templates() {
-		if t.Tree == nil || t.Tree.Root == nil {
+		// t.Tree is checked first: t.Root is promoted through it and would
+		// dereference a nil *parse.Tree.
+		if t.Tree == nil || t.Root == nil {
 			continue
 		}
-		walkTemplateCommands(t.Tree.Root, func(cmd *parse.CommandNode) {
+		walkTemplateCommands(t.Root, func(cmd *parse.CommandNode) {
 			if !commandCallsFunction(cmd, spec.TemplateDefaultReversed.Function) || len(cmd.Args) != templateDefaultCallArity {
 				return
 			}
