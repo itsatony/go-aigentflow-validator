@@ -1,0 +1,21 @@
+aigentflow_version: '2.0.0'
+name: invalid-executor-excluded-e2b-loop-substep-case
+version: '1.0.0'
+description: >-
+  A loop sub-step on e2b://, written upper-case with surrounding whitespace, is
+  refused as executor_excluded and is not an invalid executor URL.
+start: l
+steps:
+  l:
+    loop:
+      while: '{{ lt .loop.index 1 }}'
+      max_iterations: 1
+      steps:
+        - id: exec
+          executor: ' E2B://sandbox/run_command '
+          query:
+            command: 'echo 1'
+    next:
+      default: 'null'
+output:
+  - l

@@ -1,0 +1,31 @@
+aigentflow_version: '2.0.0'
+name: valid-executor-excluded-e2b-not-refused
+version: '1.0.0'
+description: >-
+  No false positive: the replacements (script://run/expr, script://run/starlark,
+  nexus://agent/run) are not excluded.
+start: expr
+steps:
+  expr:
+    executor: script://run/expr
+    query:
+      lang: expr
+      expression: '1 + 1'
+    next:
+      default: star
+  star:
+    executor: script://run/starlark
+    query:
+      lang: starlark
+      expression: '1 + 1'
+    next:
+      default: agent
+  agent:
+    executor: nexus://agent/run
+    query:
+      agent: '@acme/calculator'
+      prompt: 'Add one and one.'
+    next:
+      default: 'null'
+output:
+  - agent
