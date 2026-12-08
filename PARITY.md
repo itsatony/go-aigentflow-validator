@@ -40,7 +40,14 @@ v0.31.0 (AIgentFlow v2.964.0), which adds two warnings, `template_default_revers
 v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger prompt / confirm / choice steps (below), then
 v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below), then
 v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below), then
-v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below).
+v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below), then
+v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below).
+
+> **v0.36.0 — a quality gate's judge has its own region (`quality_gate.region`, `quality_gate.enforce_region`).**
+> `specVersion` is `2.981.0`. The reference's gate judge now names its own provider, model and region:
+> an unset judge is `mistral` / `mistral-large-4` at region `eu`, and it no longer inherits the host
+> step's model. `shapes.QualityGateDefinition` gains both keys, so they no longer raise
+> `unknown_yaml_key`. No new rule. Fixture: `valid-quality-gate-region.yaml` (forbids `unknown_yaml_key`).
 
 > **v0.35.0 — deepr has no default endpoint (`credential_endpoint_unpaired`).** `specVersion` is
 > `2.972.0`. The reference stopped dialling `http://localhost:28081` long ago and sends a server

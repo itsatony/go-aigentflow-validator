@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.972.0",
+  "specVersion": "2.981.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -69,7 +69,7 @@
   "templateActionOpen": "{{",
   "evalJudgeUrl": "eval://judge/evaluate",
   "qualityGate": {
-    "$comment": "DC-CP-8: the quality_gate: step block. on_fail 'human' exists in the Go enum but is validation-REJECTED (pending the human-task inbox), so it is NOT in onFailActions and is flagged as rejected here.",
+    "$comment": "DC-CP-8: the quality_gate: step block. on_fail 'human' exists in the Go enum but is validation-REJECTED (pending the human-task inbox), so it is NOT in onFailActions and is flagged as rejected here. AIgentFlow 2.981.0: the judge has its own region and enforce_region; an unset judge is provider mistral, model mistral-large-4, region eu, and it never inherits the host step's model.",
     "onFailActions": ["fail", "goto", "retry"],
     "onFailRejected": ["human"],
     "thresholdMin": 0,
@@ -1786,11 +1786,13 @@
         "validation": "scalar"
       },
       "QualityGateDefinition": {
+        "enforce_region": "scalar",
         "goto_step": "scalar",
         "max_retries": "scalar",
         "model": "scalar",
         "on_fail": "scalar",
         "provider": "scalar",
+        "region": "scalar",
         "rubric": "scalar",
         "threshold": "scalar"
       },

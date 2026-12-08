@@ -1,0 +1,24 @@
+aigentflow_version: '2.0.0'
+name: quality-gate-region
+version: '1.0.0'
+description: >-
+  A quality gate whose judge names its own provider, model, region and
+  enforce_region (AIgentFlow 2.981.0). None of the four may raise
+  unknown_yaml_key.
+start: draft
+steps:
+  draft:
+    executor: ai://openai/chat
+    query:
+      model: gpt-6-sol
+      region: eu
+      prompt: 'Write one sentence about rivers.'
+    quality_gate:
+      rubric: 'One grammatical sentence about rivers.'
+      threshold: 0.6
+      provider: mistral
+      model: mistral-large-4
+      region: eu
+      enforce_region: true
+    next:
+      default: null
