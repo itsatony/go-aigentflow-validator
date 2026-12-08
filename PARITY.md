@@ -41,7 +41,15 @@ v0.32.0 (AIgentFlow v2.966.0), which extends `human_answer_field` to messenger p
 v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and drops `here` from the executor schemes (below), then
 v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below), then
 v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below), then
-v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below).
+v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below), then
+v0.37.0 (AIgentFlow v2.982.0), which excludes `e2b` (below).
+
+> **v0.37.0 — E2B code sandboxes are no longer offered (`executor_excluded` for `e2b`).** `specVersion` is
+> `2.982.0`. The reference deleted its `e2b://` executor; the scheme stays named so a step on it gets the
+> replacement instead of `unknown_executor_scheme`. `e2b` leaves `executorSchemes` and joins
+> `excludedExecutors.schemes` with the reference's advice, byte-for-byte. The rule is unchanged (v0.33.0).
+> Fixtures: `invalid-executor-excluded-e2b.yaml`, `invalid-executor-excluded-e2b-loop-substep-case.yaml`,
+> `valid-executor-excluded-e2b-not-refused.yaml` (the replacements are not refused).
 
 > **v0.36.0 — a quality gate's judge has its own region (`quality_gate.region`, `quality_gate.enforce_region`).**
 > `specVersion` is `2.981.0`. The reference's gate judge now names its own provider, model and region:

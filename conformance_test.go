@@ -462,6 +462,13 @@ var conformanceCases = []conformanceCase{
 		wantErrorCodes: []string{codeExecutorExcluded}, forbidErrorCodes: []string{codeInvalidExecutorURL},
 		forbidWarningCodes: []string{codeUnknownExecScheme}},
 	{file: "valid-executor-excluded-not-refused.yaml", valid: true, forbidErrorCodes: []string{codeExecutorExcluded}},
+	// v0.37.0 (AIgentFlow v2.982.0): e2b:// is no longer offered.
+	{file: "invalid-executor-excluded-e2b.yaml", valid: false,
+		wantErrorCodes: []string{codeExecutorExcluded}, forbidWarningCodes: []string{codeUnknownExecScheme}},
+	{file: "invalid-executor-excluded-e2b-loop-substep-case.yaml", valid: false,
+		wantErrorCodes: []string{codeExecutorExcluded}, forbidErrorCodes: []string{codeInvalidExecutorURL},
+		forbidWarningCodes: []string{codeUnknownExecScheme}},
+	{file: "valid-executor-excluded-e2b-not-refused.yaml", valid: true, forbidErrorCodes: []string{codeExecutorExcluded}},
 	// v0.34.0 (AIgentFlow v2.971.0): a parallel branch that waits for a person is refused at save.
 	{file: "invalid-parallel-branch-parks.yaml", valid: false, wantErrorCodes: []string{codeParallelBranchParks}},
 	{file: "valid-parallel-branch-not-parking.yaml", valid: true, forbidErrorCodes: []string{codeParallelBranchParks}},

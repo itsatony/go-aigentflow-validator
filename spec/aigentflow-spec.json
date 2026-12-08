@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.981.0",
+  "specVersion": "2.982.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -14,7 +14,6 @@
     "db",
     "deepr",
     "document",
-    "e2b",
     "email",
     "eurostat",
     "eval",
@@ -287,10 +286,11 @@
     "suggestion": "Rebuild the step: a tool-using agent becomes nexus://agent/run (agent: \"@org/name\", prompt, capabilities); one tool becomes nexus://capability/<ref>; a plain prompt becomes ai://<provider>/chat or a prompt-only aiv://<org>/<name>. A nexus:// step acts as the person responsible for the run: who started it, who last saved its schedule or webhook trigger, or a flow:// child's parent. What cannot be converted: a run with no person (one started by a service or key that names nobody; share links no longer exist), and a step that needs an inline .exons spec, an arbitrary MCP server URL or signals. For those, start the flow from a person, a schedule or a trigger, or use a routine in Nexus"
   },
   "excludedExecutors": {
-    "$comment": "Executors a legal ruling excludes (AIgentFlow v2.967.0: HERE Maps; TomTom is the only maps service). Their code is deleted in the reference; the scheme stays named so the step gets the replacement instead of unknown_executor_scheme. executor_excluded (ERROR): a step or loop sub-step whose executor scheme (text before '://', whitespace-trimmed, lower-cased) is a key of schemes; the suggestion is that key's value. A templated executor (containing templateActionOpen) is not judged. Such a step yields ONLY executor_excluded from the executor rules: no unknown_executor_scheme or executor-URL shape finding. Fields: steps.<id> and steps.<id>.loop.steps[<index>]. messageFormat fills %q with the step id as written in the finding (a loop sub-step as parent.child) and %s with the scheme. Tolerated on stored bytes (storedBytesTolerated): the reference loads a stored flow and refuses it at run start. Reference: aigentflow.excluded.executors.go.",
+    "$comment": "Executors the platform no longer calls (AIgentFlow v2.967.0: HERE Maps, a legal ruling; TomTom is the only maps service. AIgentFlow v2.982.0: E2B code sandboxes, an owner decision). Their code is deleted in the reference; the scheme stays named so the step gets the replacement instead of unknown_executor_scheme. executor_excluded (ERROR): a step or loop sub-step whose executor scheme (text before '://', whitespace-trimmed, lower-cased) is a key of schemes; the suggestion is that key's value. A templated executor (containing templateActionOpen) is not judged. Such a step yields ONLY executor_excluded from the executor rules: no unknown_executor_scheme or executor-URL shape finding. Fields: steps.<id> and steps.<id>.loop.steps[<index>]. messageFormat fills %q with the step id as written in the finding (a loop sub-step as parent.child) and %s with the scheme. Tolerated on stored bytes (storedBytesTolerated): the reference loads a stored flow and refuses it at run start. Reference: aigentflow.excluded.executors.go.",
     "code": "executor_excluded",
     "messageFormat": "step %q uses %s://, which this platform may no longer call",
     "schemes": {
+      "e2b": "E2B code sandboxes are not offered on this platform. To run code, use a nexus://agent/run step, or compute in a script://run/expr (CEL) or script://run/starlark step",
       "here": "HERE Maps is excluded on this platform; TomTom is the only maps service. Replace each here:// step with a nexus://capability step that calls one of the maps tools (address lookup, reverse lookup, routes, places), which run on TomTom"
     }
   },

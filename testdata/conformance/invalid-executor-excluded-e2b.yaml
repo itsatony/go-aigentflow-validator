@@ -1,0 +1,16 @@
+aigentflow_version: '2.0.0'
+name: invalid-executor-excluded-e2b
+version: '1.0.0'
+description: >-
+  e2b:// (E2B code sandboxes) is no longer offered: the step is refused as
+  executor_excluded with the advice, and is not also an unknown scheme.
+start: run
+steps:
+  run:
+    executor: e2b://sandbox/run_code
+    query:
+      code: 'print(1)'
+    next:
+      default: 'null'
+output:
+  - run
