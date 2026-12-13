@@ -1319,6 +1319,10 @@ mission clock. That threshold is a deployment constant this package cannot obser
   decodes the boolean as the text "true"); the JS port ignores booleans.
 - The reference's runtime template field-resolution warnings (`template_missing_field`,
   `condition_not_boolean`) and `compliance_catalog_missing` are not produced here (scope).
+- `model_refused_at_region` (AIgentFlow v2.999.0): the reference warns at save when its platform
+  data-residency rule refuses a literal `ai://` step where it stands, naming the region that passes.
+  It needs the provider catalogue and the reference's residency rule, so it is not produced here
+  (scope, like `compliance_catalog_missing`).
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
