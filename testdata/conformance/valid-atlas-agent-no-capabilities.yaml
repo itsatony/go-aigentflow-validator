@@ -1,9 +1,8 @@
 aigentflow_version: '2.0.0'
-name: warn-atlas-agent-no-capabilities
+name: valid-atlas-agent-no-capabilities
 version: '1.0.0'
 description: >-
-  An agent run with no capabilities key gets no tools at all in the run, whatever the agent's own
-  tool setting says. Legal, so a warning, not an error.
+  An agent run with no capabilities key runs with the agent's own tools, so it is not warned.
 start: s
 steps:
   s:

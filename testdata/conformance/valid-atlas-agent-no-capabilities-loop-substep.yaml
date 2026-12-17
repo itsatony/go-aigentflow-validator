@@ -1,9 +1,9 @@
 aigentflow_version: '2.0.0'
-name: warn-atlas-agent-no-capabilities-loop-substep
+name: valid-atlas-agent-no-capabilities-loop-substep
 version: '1.0.0'
 description: >-
-  A loop sub-step agent run with a null capabilities key is warned as at the top level, addressed
-  to the sub-step, and stays a warning inside the loop body.
+  A loop sub-step agent run with a null capabilities key runs with the agent's own tools, so it is
+  not warned, inside the loop body as at the top level.
 start: spin
 steps:
   spin:
