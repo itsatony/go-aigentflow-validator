@@ -1,0 +1,17 @@
+aigentflow_version: '2.0.0'
+name: valid-atlas-agent-capabilities-listed
+version: '1.0.0'
+description: >-
+  An agent run that lists the connector tools it needs gets those tools, so it is not warned.
+start: s
+steps:
+  s:
+    executor: nexus://agent/run
+    query:
+      agent: '@acme/mail-digest'
+      prompt: Summarise today's unread mail.
+      capabilities: ["conduit_call_tool", "conduit_list_tools"]
+    next:
+      default: 'null'
+output:
+  - done

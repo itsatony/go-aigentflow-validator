@@ -630,7 +630,9 @@ type atlasSpec struct {
 	CapabilityRefInvalid   atlasRule `json:"capabilityRefInvalid"`
 	ModelNotLiteral        atlasRule `json:"modelNotLiteral"`
 	SkillsNotLiteral       atlasRule `json:"skillsNotLiteral"`
-	ParamRefused           struct {
+	// AgentNoCapabilities is the one atlas WARNING (AIgentFlow v2.1015.0).
+	AgentNoCapabilities atlasRule `json:"agentNoCapabilities"`
+	ParamRefused        struct {
 		atlasRule
 		AgentKeys      []string `json:"agentKeys"`
 		CapabilityKeys []string `json:"capabilityKeys"`

@@ -260,6 +260,19 @@ func checkAtlasStep(executor string, query any, field, stepID string, iss *issue
 		if anyTemplate(get(q, "skills")) {
 			report(spec.AtlasExecutor.SkillsNotLiteral)
 		}
+		// A WARNING, on absence only: Nexus builds a flow agent turn's tools from
+		// the step's `capabilities` alone (the agent's own tool setting narrows,
+		// never adds), so a step without the key runs with no tools and still
+		// settles succeeded. A text-only agent step is legal, and `capabilities: []`
+		// states "no tools", so neither is refused nor warned.
+		if get(q, "capabilities") == nil {
+			rule := spec.AtlasExecutor.AgentNoCapabilities
+			iss.warn(Issue{
+				Field: field, Code: rule.Code, StepID: stepID,
+				Message:    fmt.Sprintf(rule.MessageFormat, quoted),
+				Suggestion: rule.Suggestion,
+			})
+		}
 	default:
 		report(spec.AtlasExecutor.OperationUnknown, executor)
 		return

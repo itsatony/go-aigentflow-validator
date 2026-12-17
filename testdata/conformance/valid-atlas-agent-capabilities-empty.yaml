@@ -1,0 +1,31 @@
+aigentflow_version: '2.0.0'
+name: valid-atlas-agent-capabilities-empty
+version: '1.0.0'
+description: >-
+  An explicit empty capabilities list states that the agent needs no tools, so it is not warned
+  (the atlas:// spelling and a loop sub-step, too).
+start: s
+steps:
+  s:
+    executor: atlas://agent/run
+    query:
+      agent: '@acme/reporter'
+      prompt: Write a haiku about the quarter.
+      capabilities: []
+    next:
+      default: spin
+  spin:
+    loop:
+      while: '{{ lt .loop.index 2 }}'
+      max_iterations: 2
+      steps:
+        - id: run
+          executor: nexus://agent/run
+          query:
+            agent: '@acme/reporter'
+            prompt: 'Go.'
+            capabilities: []
+    next:
+      default: 'null'
+output:
+  - done

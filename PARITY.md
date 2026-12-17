@@ -42,7 +42,40 @@ v0.33.0 (AIgentFlow v2.967.0), which adds one error, `executor_excluded`, and dr
 v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (below), then
 v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below), then
 v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below), then
-v0.37.0 (AIgentFlow v2.982.0), which excludes `e2b` (below).
+v0.37.0 (AIgentFlow v2.982.0), which excludes `e2b` (below), then
+v0.38.0 (AIgentFlow v2.1015.0), which adds one warning, `atlas_agent_no_capabilities` (below).
+
+> **v0.38.0 — an agent run that lists no tools (`atlas_agent_no_capabilities`, WARNING).** `specVersion`
+> is `2.1015.0`. Contract: the reference's `atlasAgentListsNoCapabilities`, called from
+> `validateAtlasSteps` beside the atlas errors. Spec block: `atlasExecutor.agentNoCapabilities` (code,
+> message format, suggestion).
+>
+> Why: Nexus builds a flow agent turn's tools ONLY from the step's `capabilities`. The agent's own tool
+> setting (even `tools: all`) narrows that list and never adds to it, and the person's connector (MCP)
+> tools are offered only when `conduit_call_tool` is listed. A step without the key ran with zero tools,
+> and every run settled `succeeded` with an answer written without tools, so nothing pointed at the
+> missing list.
+>
+> - **Fires** in `checkAtlasStep` on a `nexus://agent/run` step (and its `atlas://agent/run` spelling),
+>   top level or loop sub-step, whose `query` has no `capabilities` key or a null one (`capabilities:`
+>   with no value; a step with no `query` at all counts as absent).
+> - **Silent** on `capabilities: []` (the author states "no tools"), on any other non-null value (a
+>   templated list gets `atlas_capabilities_not_literal` instead), on `nexus://capability/<ref>`, on an
+>   unknown operation (`nexus://agent/foo`, which is `atlas_operation_unknown`) and on a templated
+>   executor.
+> - **Severity**: WARNING everywhere, never an error, never demoted or promoted by position (a loop
+>   body); `Valid` is unaffected. The only atlas code that is not an error.
+> - **Addressing**: as every atlas finding: `steps.<id>`, a loop sub-step
+>   `steps.<id>.loop.steps[<index>]` with the composite step id. Message and suggestion are the
+>   reference's text, the step id quoted with `strconv.Quote`.
+>
+> Existing fixtures with an agent run and no `capabilities` now also carry this warning (the
+> conformance cases assert wanted and forbidden codes, not exact sets, so none changed). New fixtures:
+> `warn-atlas-agent-no-capabilities.yaml`, `warn-atlas-agent-no-capabilities-loop-substep.yaml` (a null
+> key in a loop body) and the controls `valid-atlas-agent-capabilities-listed.yaml` (the connector
+> tools), `valid-atlas-agent-capabilities-empty.yaml` (`[]`, both spellings, top level and loop) and
+> `valid-atlas-capability-no-capabilities.yaml` (a capability step, a templated executor); each control
+> forbids the code. Test: `validate_v0380_test.go`.
 
 > **v0.37.0 — E2B code sandboxes are no longer offered (`executor_excluded` for `e2b`).** `specVersion` is
 > `2.982.0`. The reference deleted its `e2b://` executor; the scheme stays named so a step on it gets the

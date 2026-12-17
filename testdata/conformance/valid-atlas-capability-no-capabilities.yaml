@@ -1,0 +1,24 @@
+aigentflow_version: '2.0.0'
+name: valid-atlas-capability-no-capabilities
+version: '1.0.0'
+description: >-
+  A capability step calls one tool by its reference and needs no capabilities list, so it is not
+  warned (nor is a templated executor, which cannot be judged).
+start: s
+steps:
+  s:
+    executor: nexus://capability/calc_evaluate
+    query:
+      args:
+        expression: 1+1
+    next:
+      default: t
+  t:
+    executor: '{{ .query.runner }}'
+    query:
+      agent: '@acme/reporter'
+      prompt: Go.
+    next:
+      default: 'null'
+output:
+  - done
