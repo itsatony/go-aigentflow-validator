@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.1015.0",
+  "specVersion": "2.1016.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -669,7 +669,7 @@
     }
   },
   "atlasExecutor": {
-    "$comment": "nexus://<provider>/<resource> (alias atlas://, the same rules for both spellings since AIgentFlow 2.835.0; the scheme match is exact and case-sensitive against scheme and aliases): calls an agent or a capability in Nexus. An AigentChat-shaped nexus://<org>/<agent> (the executor removed in 2.819.0) is atlas_operation_unknown. Codes keep the atlas_ prefix. Providers are agent (the one resource is run) and capability (the resource is a capability reference). All findings are ERRORS except agentNoCapabilities (a WARNING), field = the step (loop sub-steps use the composite step id and the sub-step path). Templated executors, unparsable URLs and other schemes are skipped. A literal agent and literal capabilities keep a step from being steered by data: query.agent and every string anywhere in query.capabilities and query.model (and, on an agent run only, query.skills) may not contain templateActionOpen, while prompt, inputs, files and capability args may. On a capability step a skills key is an ordinary tool argument. agent, prompt and prompt_template count as present only when they are non-empty strings after trimming whitespace. A message format takes the quoted step id first. A URL the shared executor-URL shape refuses (a dot or colon in a reference, say) is still judged here, split at the first slash after the scheme.",
+    "$comment": "nexus://<provider>/<resource> (alias atlas://, the same rules for both spellings since AIgentFlow 2.835.0; the scheme match is exact and case-sensitive against scheme and aliases): calls an agent or a capability in Nexus. An AigentChat-shaped nexus://<org>/<agent> (the executor removed in 2.819.0) is atlas_operation_unknown. Codes keep the atlas_ prefix. Providers are agent (the one resource is run) and capability (the resource is a capability reference). All findings are ERRORS, field = the step (loop sub-steps use the composite step id and the sub-step path). Templated executors, unparsable URLs and other schemes are skipped. A literal agent and literal capabilities keep a step from being steered by data: query.agent and every string anywhere in query.capabilities and query.model (and, on an agent run only, query.skills) may not contain templateActionOpen, while prompt, inputs, files and capability args may. On a capability step a skills key is an ordinary tool argument. agent, prompt and prompt_template count as present only when they are non-empty strings after trimming whitespace. A message format takes the quoted step id first. A URL the shared executor-URL shape refuses (a dot or colon in a reference, say) is still judged here, split at the first slash after the scheme.",
     "scheme": "nexus",
     "aliases": ["atlas"],
     "providerAgent": "agent",
@@ -715,12 +715,6 @@
       "code": "atlas_model_not_literal",
       "messageFormat": "step %s computes a value of query.model from a template. The provider, model and reasoning_effort must be fixed literals, never derived from input.",
       "suggestion": "Write the model choice out as literals. Data may go into the prompt or the inputs instead."
-    },
-    "agentNoCapabilities": {
-      "$comment": "atlas_agent_no_capabilities: the one atlas WARNING (never an error, never demoted or promoted by position, `valid` unaffected). Fires on a nexus://agent/run step (or its atlas://agent/run spelling), top level or loop sub-step, whose query has no `capabilities` key or a null one (no query at all counts as absent). An explicit empty list is silent (the author states no tools); any other non-null value is silent here (a templated list gets capabilitiesNotLiteral instead). Never on a capability step, an unknown operation or a templated executor. Addressing as every atlas finding. Reference: atlasAgentListsNoCapabilities (atlas.validation.go).",
-      "code": "atlas_agent_no_capabilities",
-      "messageFormat": "step %s runs a Nexus agent and lists no `capabilities`, so the agent gets NO tools in this run: a flow step gets only the tools it lists, and the agent's own tool setting (even `tools: all`) narrows that list, it never adds to it. The run still completes, with an answer written without tools",
-      "suggestion": "Under query, add the tools the agent needs, literally: capabilities: [\"conduit_call_tool\", \"conduit_list_tools\"] for the person's connected services (MCP connectors such as Microsoft 365 mail), or Nexus tool refs such as [\"retrievr_search\"]; write capabilities: [] for an agent that needs no tools"
     },
     "skillsNotLiteral": {
       "code": "atlas_skills_not_literal",

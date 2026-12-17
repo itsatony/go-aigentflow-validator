@@ -43,9 +43,30 @@ v0.34.0 (AIgentFlow v2.971.0), which adds one error, `parallel_branch_parks` (be
 v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint (below), then
 v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below), then
 v0.37.0 (AIgentFlow v2.982.0), which excludes `e2b` (below), then
-v0.38.0 (AIgentFlow v2.1015.0), which adds one warning, `atlas_agent_no_capabilities` (below).
+v0.38.0 (AIgentFlow v2.1015.0), which adds one warning, `atlas_agent_no_capabilities` (below), then
+v0.39.0 (AIgentFlow v2.1016.0), which **removes** that warning again (below).
 
-> **v0.38.0 — an agent run that lists no tools (`atlas_agent_no_capabilities`, WARNING).** `specVersion`
+> **v0.39.0 — `atlas_agent_no_capabilities` is retired.** `specVersion` is `2.1016.0`. The block
+> `atlasExecutor.agentNoCapabilities` leaves the spec and `checkAtlasStep` no longer emits the code.
+>
+> Why: Nexus (atlas 0.997.0) now gives a flow agent step what a chat turn gets. A step with no
+> `capabilities` runs with the agent's OWN tools; `capabilities: []` means no tools; a non-empty list
+> is ADDED to the agent's own tools. "No capabilities, no tools" is no longer true, so the warning
+> would be wrong advice. The reference removed it in the same release.
+>
+> - **Unchanged**: `atlas_capabilities_not_literal` (a templated entry is still refused) and every
+>   other atlas rule.
+> - **Fixtures**: `warn-atlas-agent-no-capabilities.yaml` and
+>   `warn-atlas-agent-no-capabilities-loop-substep.yaml` became `valid-atlas-agent-no-capabilities.yaml`
+>   and `valid-atlas-agent-no-capabilities-loop-substep.yaml` (same steps; name and description
+>   changed). They and the three v0.38.0 controls FORBID the retired code as a warning and as an
+>   error, so it cannot come back silently. The spec and both fixtures are
+>   byte copies of the JS port's (0.49.0). The Go constant `codeAtlasAgentNoCapabilities`
+>   stays only for those expectations. Test: `validate_v0390_test.go` (absent, null, `[]`, non-empty,
+>   both spellings: no warning; templated: still refused); it replaces `validate_v0380_test.go`.
+
+> **v0.38.0 — an agent run that lists no tools (`atlas_agent_no_capabilities`, WARNING; retired in
+> v0.39.0, above).** `specVersion`
 > is `2.1015.0`. Contract: the reference's `atlasAgentListsNoCapabilities`, called from
 > `validateAtlasSteps` beside the atlas errors. Spec block: `atlasExecutor.agentNoCapabilities` (code,
 > message format, suggestion).

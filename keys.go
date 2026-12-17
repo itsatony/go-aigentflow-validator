@@ -270,7 +270,8 @@ const (
 	codeExecutorRemoved     = "executor_removed"
 	codeExecutorExcluded    = "executor_excluded"
 	codeParallelBranchParks = "parallel_branch_parks"
-	// v0.38.0 — AIgentFlow v2.1015.0: the one atlas WARNING.
+	// Retired in v0.39.0 (AIgentFlow v2.1016.0); no rule emits it. Kept so the
+	// conformance fixtures can forbid it and it cannot come back silently.
 	codeAtlasAgentNoCapabilities = "atlas_agent_no_capabilities"
 	codeAgenticParamRemoved      = "agentic_param_removed"
 
