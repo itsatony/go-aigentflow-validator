@@ -270,7 +270,9 @@ const (
 	codeExecutorRemoved     = "executor_removed"
 	codeExecutorExcluded    = "executor_excluded"
 	codeParallelBranchParks = "parallel_branch_parks"
-	codeAgenticParamRemoved = "agentic_param_removed"
+	// v0.38.0 — AIgentFlow v2.1015.0: the one atlas WARNING.
+	codeAtlasAgentNoCapabilities = "atlas_agent_no_capabilities"
+	codeAgenticParamRemoved      = "agentic_param_removed"
 
 	// v0.18.0 — AIgentFlow v2.834.0 (signals + DFM) and v2.836.0 (campaigns).
 	codeSignalRemoved           = "signal_removed"            // VALIDATION_CODE_SIGNAL_REMOVED

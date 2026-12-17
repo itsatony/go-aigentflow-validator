@@ -462,6 +462,15 @@ var conformanceCases = []conformanceCase{
 		wantErrorCodes: []string{codeExecutorExcluded}, forbidErrorCodes: []string{codeInvalidExecutorURL},
 		forbidWarningCodes: []string{codeUnknownExecScheme}},
 	{file: "valid-executor-excluded-not-refused.yaml", valid: true, forbidErrorCodes: []string{codeExecutorExcluded}},
+	// v0.38.0 (AIgentFlow v2.1015.0): atlas_agent_no_capabilities, a WARNING
+	// everywhere (a loop body included). The controls forbid the code: an agent
+	// that lists its tools, or states `capabilities: []`, and a capability step
+	// must stay silent.
+	{file: "warn-atlas-agent-no-capabilities.yaml", valid: true, wantWarningCodes: []string{codeAtlasAgentNoCapabilities}, forbidErrorCodes: []string{codeAtlasAgentNoCapabilities}},
+	{file: "warn-atlas-agent-no-capabilities-loop-substep.yaml", valid: true, wantWarningCodes: []string{codeAtlasAgentNoCapabilities}, forbidErrorCodes: []string{codeAtlasAgentNoCapabilities}},
+	{file: "valid-atlas-agent-capabilities-listed.yaml", valid: true, forbidWarningCodes: []string{codeAtlasAgentNoCapabilities, codeUnknownExecScheme}, forbidErrorCodes: []string{codeAtlasAgentNoCapabilities}},
+	{file: "valid-atlas-agent-capabilities-empty.yaml", valid: true, forbidWarningCodes: []string{codeAtlasAgentNoCapabilities, codeUnknownExecScheme}, forbidErrorCodes: []string{codeAtlasAgentNoCapabilities}},
+	{file: "valid-atlas-capability-no-capabilities.yaml", valid: true, forbidWarningCodes: []string{codeAtlasAgentNoCapabilities, codeUnknownExecScheme}, forbidErrorCodes: []string{codeAtlasAgentNoCapabilities}},
 	// v0.37.0 (AIgentFlow v2.982.0): e2b:// is no longer offered.
 	{file: "invalid-executor-excluded-e2b.yaml", valid: false,
 		wantErrorCodes: []string{codeExecutorExcluded}, forbidWarningCodes: []string{codeUnknownExecScheme}},

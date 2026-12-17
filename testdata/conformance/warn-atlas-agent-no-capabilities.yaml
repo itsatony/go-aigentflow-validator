@@ -1,0 +1,17 @@
+aigentflow_version: '2.0.0'
+name: warn-atlas-agent-no-capabilities
+version: '1.0.0'
+description: >-
+  An agent run with no capabilities key gets no tools at all in the run, whatever the agent's own
+  tool setting says. Legal, so a warning, not an error.
+start: s
+steps:
+  s:
+    executor: nexus://agent/run
+    query:
+      agent: '@acme/mail-digest'
+      prompt: Summarise today's unread mail.
+    next:
+      default: 'null'
+output:
+  - done
