@@ -1377,6 +1377,10 @@ mission clock. That threshold is a deployment constant this package cannot obser
   data-residency rule refuses a literal `ai://` step where it stands, naming the region that passes.
   It needs the provider catalogue and the reference's residency rule, so it is not produced here
   (scope, like `compliance_catalog_missing`).
+- `max_tokens_below_model_minimum` (AIgentFlow v2.1018.0): the reference warns at save when a literal
+  `max_tokens` on a literal `ai://` model (or a failover entry) is below the minimum that model's
+  catalogue row accepts. It needs the provider catalogue, so it is not produced here (scope, like
+  `model_refused_at_region`).
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
