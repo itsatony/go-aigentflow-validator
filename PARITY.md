@@ -1381,6 +1381,12 @@ mission clock. That threshold is a deployment constant this package cannot obser
   `max_tokens` on a literal `ai://` model (or a failover entry) is below the minimum that model's
   catalogue row accepts. It needs the provider catalogue, so it is not produced here (scope, like
   `model_refused_at_region`).
+- `aiv_agent_foreign_unpinned` (AIgentFlow v2.1019.0, ERROR): the reference's validate door and
+  Studio editor refuse a step that would start a Nexus agent turn with another organization's agent
+  (an `aiv://` agent that declares tools, MCP, skills or resources, or a `nexus://agent/run` step
+  naming `@org/name`) without an exact pinned release, from a publisher the deployment does not trust.
+  It needs a registry read as the caller and the deployment's trusted-publisher list, so it is not
+  produced here (scope, like `aiv_agent_lists_tools`); the reference's run refuses such a step.
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
