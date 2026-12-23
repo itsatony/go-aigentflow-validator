@@ -1387,6 +1387,10 @@ mission clock. That threshold is a deployment constant this package cannot obser
   naming `@org/name`) without an exact pinned release, from a publisher the deployment does not trust.
   It needs a registry read as the caller and the deployment's trusted-publisher list, so it is not
   produced here (scope, like `aiv_agent_lists_tools`); the reference's run refuses such a step.
+- `aiv_agent_default_mosaic` (AIgentFlow v2.1027.0, WARNING): the reference's validate door and Studio
+  editor say what a run does with an `aiv://` agent whose definition names a default mosaic. It needs
+  a registry read as the caller and the deployment's configuration, so it is not produced here
+  (scope, like `aiv_agent_foreign_unpinned`).
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
