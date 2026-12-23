@@ -1381,6 +1381,10 @@ mission clock. That threshold is a deployment constant this package cannot obser
   `max_tokens` on a literal `ai://` model (or a failover entry) is below the minimum that model's
   catalogue row accepts. It needs the provider catalogue, so it is not produced here (scope, like
   `model_refused_at_region`).
+- `max_tokens_small_for_reasoning` (AIgentFlow v2.1025.0): the reference warns at save when a model
+  that reasons without being asked gets a literal `max_tokens` below 4000, because the reasoning can
+  use all of it. Whether a model reasons unasked is a catalogue fact, so it is not produced here
+  (scope, like `max_tokens_below_model_minimum`).
 - `aiv_agent_foreign_unpinned` (AIgentFlow v2.1019.0, ERROR): the reference's validate door and
   Studio editor refuse a step that would start a Nexus agent turn with another organization's agent
   (an `aiv://` agent that declares tools, MCP, skills or resources, or a `nexus://agent/run` step
