@@ -1395,6 +1395,11 @@ mission clock. That threshold is a deployment constant this package cannot obser
   editor say what a run does with an `aiv://` agent whose definition names a default mosaic. It needs
   a registry read as the caller and the deployment's configuration, so it is not produced here
   (scope, like `aiv_agent_foreign_unpinned`).
+- `output_schema_field_never_stored` (AIgentFlow v2.1029.0, WARNING): the reference names an
+  `output_schema` field its step never stores, e.g. `category` on an `ai://…/chat` step, whose
+  structured answer is under `content`. Which fields a step stores comes from the engine's own result
+  builders, which this package does not carry, so it is not produced here. The fixtures
+  `examples-valid-checkpoints` and `valid-wait-eval-schema-gate` carry the finding in the reference.
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
