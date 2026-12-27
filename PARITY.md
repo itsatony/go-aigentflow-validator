@@ -1400,6 +1400,11 @@ mission clock. That threshold is a deployment constant this package cannot obser
   structured answer is under `content`. Which fields a step stores comes from the engine's own result
   builders, which this package does not carry, so it is not produced here. The fixtures
   `examples-valid-checkpoints` and `valid-wait-eval-schema-gate` carry the finding in the reference.
+- `model_removed` and `model_retiring` (AIgentFlow v2.1044.0, WARNING): the reference names a literal
+  `ai://` model (or a failover entry) that its provider shut down, that is no longer offered or that
+  ends on a published date, and suggests a replacement the step can call. Which models exist and until
+  when are provider-catalogue facts, so they are not produced here (scope, like
+  `model_refused_at_region`).
 - Plugin pre-validation: the reference's save door also runs a check each executor plugin may
   register (today only `script://`, which compiles its script). It depends on the plugin registry
   and is out of scope; no bundled flow trips it.
