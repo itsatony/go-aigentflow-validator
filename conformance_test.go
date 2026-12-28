@@ -512,6 +512,9 @@ var conformanceCases = []conformanceCase{
 	// v0.40.0 (AIgentFlow v2.1054.0): mcp_step_param_unread, a WARNING everywhere.
 	{file: "warn-mcp-step-param-unread.yaml", valid: true, wantWarningCodes: []string{codeMCPStepParamUnread}, forbidErrorCodes: []string{codeMCPStepParamUnread}},
 	{file: "valid-mcp-step-params-read.yaml", valid: true, forbidWarningCodes: []string{codeMCPStepParamUnread}},
+	// v0.41.0 (AIgentFlow v2.1055.0): nexus_step_param_unread, a WARNING everywhere.
+	{file: "warn-nexus-step-param-unread.yaml", valid: true, wantWarningCodes: []string{codeNexusStepParamUnread}, forbidErrorCodes: []string{codeNexusStepParamUnread}},
+	{file: "valid-nexus-step-params-read.yaml", valid: true, forbidWarningCodes: []string{codeNexusStepParamUnread}},
 	// v0.24.0 (AIgentFlow v2.878.0): human_answer_field, a WARNING everywhere (also
 	// inside a loop body, never an error). The control forbids the code: a warning
 	// never changes the verdict, and a false positive on a correct read is the risk.
