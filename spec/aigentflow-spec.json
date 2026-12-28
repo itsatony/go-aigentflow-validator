@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.1016.0",
+  "specVersion": "2.1054.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -1129,6 +1129,37 @@
     "function": "default",
     "messageFormat": "`default` takes the value FIRST and the fallback SECOND: `%s` passes the literal as the value, and a non-empty literal is never empty, so it is always the result",
     "suggestion": "swap the arguments: `{{ default .x \"fallback\" }}` renders .x, or the fallback when .x is empty"
+  },
+  "mcpStepParams": {
+    "code": "mcp_step_param_unread",
+    "scheme": "mcp",
+    "knownParams": [
+      "_http_client",
+      "arguments",
+      "auth_token",
+      "auth_type",
+      "discover_only",
+      "headers",
+      "mission_id",
+      "repeat_safe",
+      "server_url",
+      "session_id",
+      "timeout",
+      "tool_name"
+    ],
+    "enginePrefix": "_",
+    "aliases": {
+      "api_key": "auth_token",
+      "args": "arguments",
+      "input": "arguments",
+      "parameters": "arguments",
+      "params": "arguments",
+      "token": "auth_token",
+      "url": "server_url"
+    },
+    "messageFormat": "the mcp:// step key `%s` is not read, so its value never reaches the tool",
+    "aliasSuggestionFormat": "did you mean `%s`?",
+    "argumentsSuggestionFormat": "an input of the tool belongs under `arguments`: `query: {arguments: {%s: ...}}`"
   },
   "aiStepParams": {
     "aliasSuggestionFormat": "did you mean `%s`?",

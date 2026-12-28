@@ -25,6 +25,14 @@ import (
 // a flow that runs today must not start to be refused. Both surfaces the
 // reference scans are scanned: a step's `query:` and a loop sub-step's `query:`.
 func validateAIStepParams(flow doc, iss *issues) {
+	eachStepQuery(flow, iss, aiStepParamIssues)
+}
+
+// stepQueryJudge judges one step's query; field renders a key's path.
+type stepQueryJudge func(stepID, executor string, query doc, field func(string) string, iss *issues)
+
+// eachStepQuery runs judge over every step's and loop sub-step's `query:`.
+func eachStepQuery(flow doc, iss *issues, judge stepQueryJudge) {
 	steps := stepsOf(flow)
 	for _, stepID := range sortedKeys(steps) {
 		step, ok := asRecord(steps[stepID])
@@ -33,7 +41,7 @@ func validateAIStepParams(flow doc, iss *issues) {
 		}
 		executor, _ := getString(step, keyExecutor)
 		if query, ok := getRecord(step, keyQuery); ok {
-			aiStepParamIssues(stepID, executor, query, func(key string) string {
+			judge(stepID, executor, query, func(key string) string {
 				return fmt.Sprintf(spec.ServerOwnedQueryKeys.StepFieldFormat, stepID, key)
 			}, iss)
 		}
@@ -44,7 +52,7 @@ func validateAIStepParams(flow doc, iss *issues) {
 			}
 			subExecutor, _ := getString(sub.raw, keyExecutor)
 			subID, _ := iss.stringOf(sub.raw, keyID, sub.basePath)
-			aiStepParamIssues(stepID, subExecutor, query, func(key string) string {
+			judge(stepID, subExecutor, query, func(key string) string {
 				return fmt.Sprintf(spec.ServerOwnedQueryKeys.LoopStepFieldFormat, stepID, subID, key)
 			}, iss)
 		}

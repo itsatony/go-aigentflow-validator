@@ -44,7 +44,18 @@ v0.35.0 (AIgentFlow v2.972.0), which retires the deepr family's default endpoint
 v0.36.0 (AIgentFlow v2.981.0), which accepts `region` and `enforce_region` on `quality_gate` (below), then
 v0.37.0 (AIgentFlow v2.982.0), which excludes `e2b` (below), then
 v0.38.0 (AIgentFlow v2.1015.0), which adds one warning, `atlas_agent_no_capabilities` (below), then
-v0.39.0 (AIgentFlow v2.1016.0), which **removes** that warning again (below).
+v0.39.0 (AIgentFlow v2.1016.0), which **removes** that warning again (below), then
+v0.40.0 (AIgentFlow v2.1054.0), which adds one warning, `mcp_step_param_unread` (below).
+
+> **v0.40.0.** **`mcp_step_param_unread` (new WARNING).** `specVersion` is `2.1054.0`.
+> On an `mcp://` step the tool's own inputs belong under `arguments`. Written directly under `query`
+> they are not read, so the tool is called without them and nothing says so. Spec `mcpStepParams`:
+> `knownParams` is derived by the reference from its executor schema (a reference gate holds the
+> pinned Go port's spec to it), `aliases` name the key meant (`args` is `arguments`, `api_key` is
+> `auth_token`), and any other key gets the `arguments` form as advice. Keys starting with `_` and
+> server-owned keys (refused by their own rule) are not judged. The surfaces are those of
+> `ai_step_param_unread`: a step's `query` and a loop sub-step's. Fixtures, shared byte for byte
+> between the ports: `warn-mcp-step-param-unread.yaml`, `valid-mcp-step-params-read.yaml`.
 
 > **v0.39.0 — `atlas_agent_no_capabilities` is retired.** `specVersion` is `2.1016.0`. The block
 > `atlasExecutor.agentNoCapabilities` leaves the spec and `checkAtlasStep` no longer emits the code.

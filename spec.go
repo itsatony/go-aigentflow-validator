@@ -240,6 +240,19 @@ type rawSpec struct {
 		AliasSuggestionFormat string                       `json:"aliasSuggestionFormat"`
 		GenericSuggestion     string                       `json:"genericSuggestion"`
 	} `json:"aiStepParams"`
+	// MCPStepParams feeds mcp_step_param_unread (AIgentFlow v2.1054.0): the query
+	// keys an mcp:// step reads, derived by the reference from its executor schema.
+	// A tool's own inputs belong under `arguments`.
+	MCPStepParams struct {
+		Code                      string            `json:"code"`
+		Scheme                    string            `json:"scheme"`
+		KnownParams               []string          `json:"knownParams"`
+		EnginePrefix              string            `json:"enginePrefix"`
+		Aliases                   map[string]string `json:"aliases"`
+		MessageFormat             string            `json:"messageFormat"`
+		AliasSuggestionFormat     string            `json:"aliasSuggestionFormat"`
+		ArgumentsSuggestionFormat string            `json:"argumentsSuggestionFormat"`
+	} `json:"mcpStepParams"`
 	// HumanAnswerField feeds human_answer_field (AIgentFlow v2.878.0): the key set
 	// every human answer door commits, what makes a top-level step a human answer
 	// step, and the finding texts (%q is strconv.Quote, as in the reference).
@@ -420,6 +433,8 @@ var (
 	// aiStepKnownParams / aiStepOpenOperations feed ai_step_param_unread.
 	aiStepKnownParams    set
 	aiStepOpenOperations set
+	// mcpStepKnownParams feeds mcp_step_param_unread.
+	mcpStepKnownParams set
 
 	// removedSchemes / removedAIParams are the executor schemes and ai:// query
 	// keys AIgentFlow no longer runs.
@@ -510,6 +525,7 @@ func init() {
 	serverOwnedQueryKeys = newSet(spec.ServerOwnedQueryKeys.Keys)
 	aiStepKnownParams = newSet(spec.AIStepParams.KnownParams)
 	aiStepOpenOperations = newSet(spec.AIStepParams.OpenOperations)
+	mcpStepKnownParams = newSet(spec.MCPStepParams.KnownParams)
 	functionOperations = newSet(spec.FunctionOperations.Operations)
 	atlasCapabilityRefRe = regexp.MustCompile(spec.AtlasExecutor.CapabilityRefPattern)
 	catalogSegmentRe = regexp.MustCompile(spec.CatalogFlow.SegmentPattern)

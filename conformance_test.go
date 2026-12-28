@@ -509,6 +509,9 @@ var conformanceCases = []conformanceCase{
 	{file: "valid-template-default-reversed-lookalikes.yaml", valid: true, forbidWarningCodes: []string{codeTemplateDefaultReversed, codeTemplateDefaultPiped}},
 	{file: "warn-ai-step-param-unread.yaml", valid: true, wantWarningCodes: []string{codeAIStepParamUnread}, forbidErrorCodes: []string{codeAIStepParamUnread}},
 	{file: "valid-ai-step-params-read.yaml", valid: true, forbidWarningCodes: []string{codeAIStepParamUnread}},
+	// v0.40.0 (AIgentFlow v2.1054.0): mcp_step_param_unread, a WARNING everywhere.
+	{file: "warn-mcp-step-param-unread.yaml", valid: true, wantWarningCodes: []string{codeMCPStepParamUnread}, forbidErrorCodes: []string{codeMCPStepParamUnread}},
+	{file: "valid-mcp-step-params-read.yaml", valid: true, forbidWarningCodes: []string{codeMCPStepParamUnread}},
 	// v0.24.0 (AIgentFlow v2.878.0): human_answer_field, a WARNING everywhere (also
 	// inside a loop body, never an error). The control forbids the code: a warning
 	// never changes the verdict, and a false positive on a correct read is the risk.
