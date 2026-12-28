@@ -24,14 +24,10 @@ func mcpStepParamIssues(stepID, executor string, query doc, field func(string) s
 		if mcpStepKnownParams.has(key) || serverOwnedQueryKeys.has(key) || strings.HasPrefix(key, spec.MCPStepParams.EnginePrefix) {
 			continue
 		}
-		suggestion := fmt.Sprintf(spec.MCPStepParams.ArgumentsSuggestionFormat, key)
-		if meant, alias := spec.MCPStepParams.Aliases[key]; alias {
-			suggestion = fmt.Sprintf(spec.MCPStepParams.AliasSuggestionFormat, meant)
-		}
 		iss.warn(Issue{
 			Field: field(key), Code: spec.MCPStepParams.Code, StepID: stepID,
 			Message:    fmt.Sprintf(spec.MCPStepParams.MessageFormat, key),
-			Suggestion: suggestion,
+			Suggestion: spec.MCPStepParams.Suggestion,
 		})
 	}
 }

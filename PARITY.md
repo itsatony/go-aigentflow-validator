@@ -47,12 +47,12 @@ v0.38.0 (AIgentFlow v2.1015.0), which adds one warning, `atlas_agent_no_capabili
 v0.39.0 (AIgentFlow v2.1016.0), which **removes** that warning again (below), then
 v0.40.0 (AIgentFlow v2.1054.0), which adds one warning, `mcp_step_param_unread` (below).
 
-> **v0.40.0.** **`mcp_step_param_unread` (new WARNING).** `specVersion` is `2.1054.0`.
+> **v0.40.1.** (v0.40.0 guessed the key meant; withdrawn, a guess could advise a credential into the tool's inputs.) **`mcp_step_param_unread` (new WARNING).** `specVersion` is `2.1054.0`.
 > On an `mcp://` step the tool's own inputs belong under `arguments`. Written directly under `query`
 > they are not read, so the tool is called without them and nothing says so. Spec `mcpStepParams`:
 > `knownParams` is derived by the reference from its executor schema (a reference gate holds the
-> pinned Go port's spec to it), `aliases` name the key meant (`args` is `arguments`, `api_key` is
-> `auth_token`), and any other key gets the `arguments` form as advice. Keys starting with `_` and
+> pinned Go port's spec to it), `suggestion` is one text for every
+> key (whether `url` or `token` belongs to the tool or to the server cannot be known). Keys starting with `_` and
 > server-owned keys (refused by their own rule) are not judged. The surfaces are those of
 > `ai_step_param_unread`: a step's `query` and a loop sub-step's. Fixtures, shared byte for byte
 > between the ports: `warn-mcp-step-param-unread.yaml`, `valid-mcp-step-params-read.yaml`.
