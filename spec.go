@@ -244,14 +244,12 @@ type rawSpec struct {
 	// keys an mcp:// step reads, derived by the reference from its executor schema.
 	// A tool's own inputs belong under `arguments`.
 	MCPStepParams struct {
-		Code                      string            `json:"code"`
-		Scheme                    string            `json:"scheme"`
-		KnownParams               []string          `json:"knownParams"`
-		EnginePrefix              string            `json:"enginePrefix"`
-		Aliases                   map[string]string `json:"aliases"`
-		MessageFormat             string            `json:"messageFormat"`
-		AliasSuggestionFormat     string            `json:"aliasSuggestionFormat"`
-		ArgumentsSuggestionFormat string            `json:"argumentsSuggestionFormat"`
+		Code          string   `json:"code"`
+		Scheme        string   `json:"scheme"`
+		KnownParams   []string `json:"knownParams"`
+		EnginePrefix  string   `json:"enginePrefix"`
+		MessageFormat string   `json:"messageFormat"`
+		Suggestion    string   `json:"suggestion"`
 	} `json:"mcpStepParams"`
 	// HumanAnswerField feeds human_answer_field (AIgentFlow v2.878.0): the key set
 	// every human answer door commits, what makes a top-level step a human answer

@@ -1148,18 +1148,8 @@
       "tool_name"
     ],
     "enginePrefix": "_",
-    "aliases": {
-      "api_key": "auth_token",
-      "args": "arguments",
-      "input": "arguments",
-      "parameters": "arguments",
-      "params": "arguments",
-      "token": "auth_token",
-      "url": "server_url"
-    },
     "messageFormat": "the mcp:// step key `%s` is not read, so its value never reaches the tool",
-    "aliasSuggestionFormat": "did you mean `%s`?",
-    "argumentsSuggestionFormat": "an input of the tool belongs under `arguments`: `query: {arguments: {%s: ...}}`"
+    "suggestion": "an input of the tool belongs under `arguments`: `query: {arguments: {<name>: ...}}`. A credential never does: `mcp://http` reads it from `auth_token` or a stored credential and the server's address from `server_url`; `mcp://conduit` needs neither"
   },
   "aiStepParams": {
     "aliasSuggestionFormat": "did you mean `%s`?",
