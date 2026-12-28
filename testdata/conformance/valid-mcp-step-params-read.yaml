@@ -1,0 +1,34 @@
+aigentflow_version: '2.0.0'
+name: mcp-step-params-read
+version: '1.0.0'
+description: >-
+  Keys an mcp:// step reads must never raise mcp_step_param_unread: every
+  declared parameter, an engine-internal _ key, whatever stands inside
+  arguments, and a non-mcp executor carrying the same unknown key.
+start: search
+steps:
+  search:
+    executor: mcp://http/search_parts
+    query:
+      server_url: 'https://mcp.example.com/mcp'
+      auth_type: bearer
+      auth_token: '{{ .query.key }}'
+      timeout: 30s
+      headers:
+        X-Trace: 'a'
+      session_id: s1
+      repeat_safe: true
+      discover_only: false
+      _internal: 1
+      arguments:
+        query_text: 'screw'
+        top_k: 1
+    next:
+      default: other
+  other:
+    executor: http://request/json
+    query:
+      url: 'https://example.com'
+      query_text: 'screw'
+    next:
+      default: null
