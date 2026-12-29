@@ -21,12 +21,12 @@ func nexusStepParamIssues(stepID, executor string, query doc, field func(string)
 		return
 	}
 	for _, key := range sortedKeys(query) {
-		if nexusStepKnownParams.has(key) || nexusRefusedAgentKeys.has(key) || serverOwnedQueryKeys.has(key) || strings.HasPrefix(key, spec.NexusStepParams.EnginePrefix) {
+		if nexusStepKnownParams.has(key) || nexusRefusedAgentKeys.has(key) || serverOwnedQueryKeys.has(key) || strings.HasPrefix(key, spec.NexusStepParams.EnginePrefix) || nexusGateReads(key) {
 			continue
 		}
 		suggestion := spec.NexusStepParams.Suggestion
-		if meant, isAlias := spec.NexusStepParams.Aliases[key]; isAlias {
-			suggestion = fmt.Sprintf(spec.NexusStepParams.AliasSuggestionFormat, meant)
+		if hint, hinted := spec.NexusStepParams.Hints[key]; hinted {
+			suggestion = hint
 		}
 		iss.warn(Issue{
 			Field: field(key), Code: spec.NexusStepParams.Code, StepID: stepID,
@@ -34,4 +34,15 @@ func nexusStepParamIssues(stepID, executor string, query doc, field func(string)
 			Suggestion: suggestion,
 		})
 	}
+}
+
+// nexusGateReads reports a key a quality_gate on the step reads from this query
+// for its judge: a provider's own key or address (<provider>_api_key).
+func nexusGateReads(key string) bool {
+	for _, suffix := range spec.NexusStepParams.ReadSuffixes {
+		if strings.HasSuffix(key, suffix) {
+			return true
+		}
+	}
+	return false
 }

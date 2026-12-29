@@ -255,13 +255,14 @@ type rawSpec struct {
 	// query keys a nexus://agent/run step reads, derived by the reference from its
 	// executor schema.
 	NexusStepParams struct {
-		Code                  string            `json:"code"`
-		KnownParams           []string          `json:"knownParams"`
-		Aliases               map[string]string `json:"aliases"`
-		EnginePrefix          string            `json:"enginePrefix"`
-		MessageFormat         string            `json:"messageFormat"`
-		AliasSuggestionFormat string            `json:"aliasSuggestionFormat"`
-		Suggestion            string            `json:"suggestion"`
+		Code          string            `json:"code"`
+		KnownParams   []string          `json:"knownParams"`
+		GateParams    []string          `json:"gateParams"`
+		ReadSuffixes  []string          `json:"readSuffixes"`
+		Hints         map[string]string `json:"hints"`
+		EnginePrefix  string            `json:"enginePrefix"`
+		MessageFormat string            `json:"messageFormat"`
+		Suggestion    string            `json:"suggestion"`
 	} `json:"nexusStepParams"`
 	// HumanAnswerField feeds human_answer_field (AIgentFlow v2.878.0): the key set
 	// every human answer door commits, what makes a top-level step a human answer
@@ -540,7 +541,7 @@ func init() {
 	aiStepKnownParams = newSet(spec.AIStepParams.KnownParams)
 	aiStepOpenOperations = newSet(spec.AIStepParams.OpenOperations)
 	mcpStepKnownParams = newSet(spec.MCPStepParams.KnownParams)
-	nexusStepKnownParams = newSet(spec.NexusStepParams.KnownParams)
+	nexusStepKnownParams = newSet(append(append([]string{}, spec.NexusStepParams.KnownParams...), spec.NexusStepParams.GateParams...))
 	nexusRefusedAgentKeys = newSet(spec.AtlasExecutor.ParamRefused.AgentKeys)
 	functionOperations = newSet(spec.FunctionOperations.Operations)
 	atlasCapabilityRefRe = regexp.MustCompile(spec.AtlasExecutor.CapabilityRefPattern)

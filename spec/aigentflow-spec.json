@@ -1144,17 +1144,25 @@
       "prompt_template",
       "skills"
     ],
-    "aliases": {
-      "message": "prompt",
-      "tools": "capabilities",
-      "user_message": "prompt",
-      "user_prompt": "prompt",
-      "variables": "inputs"
+    "gateParams": [
+      "replay_scenario"
+    ],
+    "readSuffixes": [
+      "_api_key",
+      "_base_url"
+    ],
+    "hints": {
+      "message": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "provider": "write it inside `model`: `model: {provider: ..., model: ..., reasoning_effort: ...}`",
+      "reasoning_effort": "write it inside `model`: `model: {provider: ..., model: ..., reasoning_effort: ...}`",
+      "tools": "the agent brings its own tools; a list of names of further Nexus tools belongs under `capabilities` (an empty list there takes all tools away)",
+      "user_message": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "user_prompt": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "variables": "write it as `inputs`"
     },
     "enginePrefix": "_",
-    "messageFormat": "the nexus://agent/run step key `%s` is not read, so it changes nothing",
-    "aliasSuggestionFormat": "did you mean `%s`?",
-    "suggestion": "a value for the agent's prompt belongs under `inputs`: `query: {inputs: {<name>: ...}}`. How the agent behaves (its instructions, temperature, output length) is set on the agent itself, not on the step"
+    "messageFormat": "the nexus://agent/run step key `%s` is not read, so the agent never sees it",
+    "suggestion": "a value for the agent's prompt belongs under `inputs`: `query: {inputs: {<name>: ...}}`. A credential never does: the agent works with the person's own connections in Nexus. How the agent behaves (its instructions, temperature, output length) is set on the agent itself, not on the step"
   },
   "mcpStepParams": {
     "code": "mcp_step_param_unread",
