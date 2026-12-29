@@ -1,6 +1,6 @@
 {
   "$comment": "Vendored enum surface mirrored from the AIgentFlow Go reference implementation. Regenerate / review on every flow-YAML schema change. See PARITY.md. Values here are public protocol/type names only.",
-  "specVersion": "2.1054.0",
+  "specVersion": "2.1055.0",
   "inputSchemaVersion": 1,
   "executorSchemes": [
     "a2a",
@@ -1129,6 +1129,40 @@
     "function": "default",
     "messageFormat": "`default` takes the value FIRST and the fallback SECOND: `%s` passes the literal as the value, and a non-empty literal is never empty, so it is always the result",
     "suggestion": "swap the arguments: `{{ default .x \"fallback\" }}` renders .x, or the fallback when .x is empty"
+  },
+  "nexusStepParams": {
+    "code": "nexus_step_param_unread",
+    "knownParams": [
+      "agent",
+      "capabilities",
+      "files",
+      "flow_name",
+      "inputs",
+      "model",
+      "mosaic",
+      "prompt",
+      "prompt_template",
+      "skills"
+    ],
+    "gateParams": [
+      "replay_scenario"
+    ],
+    "readSuffixes": [
+      "_api_key",
+      "_base_url"
+    ],
+    "hints": {
+      "message": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "provider": "write it inside `model`: `model: {provider: ..., model: ..., reasoning_effort: ...}`",
+      "reasoning_effort": "write it inside `model`: `model: {provider: ..., model: ..., reasoning_effort: ...}`",
+      "tools": "the agent brings its own tools; a list of names of further Nexus tools belongs under `capabilities` (an empty list there takes all tools away)",
+      "user_message": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "user_prompt": "write it as `prompt` (a step has either `prompt` or `prompt_template`, not both)",
+      "variables": "write it as `inputs`"
+    },
+    "enginePrefix": "_",
+    "messageFormat": "the nexus://agent/run step key `%s` is not read, so the agent never sees it",
+    "suggestion": "a value for the agent's prompt belongs under `inputs`: `query: {inputs: {<name>: ...}}`. A credential never does: the agent works with the person's own connections in Nexus. How the agent behaves (its instructions, temperature, output length) is set on the agent itself, not on the step"
   },
   "mcpStepParams": {
     "code": "mcp_step_param_unread",

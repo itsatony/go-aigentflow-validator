@@ -1,0 +1,40 @@
+aigentflow_version: '2.0.0'
+name: nexus-step-param-unread
+version: '1.0.0'
+description: >-
+  Keys nothing reads under a nexus://agent/run step's query: one with another
+  name here (tools is capabilities), settings of the agent itself
+  (temperature), the atlas:// spelling, and the same in a loop sub-step. Each is
+  a WARNING (nexus_step_param_unread), never an error.
+start: ask
+steps:
+  ask:
+    executor: nexus://agent/run
+    query:
+      agent: '@acme/reporter'
+      prompt: 'Summarise the week.'
+      tools: [web_search]
+      temperature: 0.1
+    next:
+      default: alias
+  alias:
+    executor: atlas://agent/run
+    query:
+      agent: '@acme/reporter'
+      prompt: 'Again.'
+      system_prompt: 'Be brief.'
+    next:
+      default: looper
+  looper:
+    loop:
+      while: 'false'
+      max_iterations: 2
+      steps:
+        - id: again
+          executor: nexus://agent/run
+          query:
+            agent: '@acme/reporter'
+            prompt: 'And again.'
+            max_tokens: 100
+    next:
+      default: null

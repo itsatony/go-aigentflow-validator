@@ -103,6 +103,7 @@ func validateFlowObject(flow map[string]any, opts Options, sources scalarSources
 	validateServerOwnedQueryKeys(flow, iss)
 	validateAIStepParams(flow, iss)
 	validateMCPStepParams(flow, iss)
+	validateNexusStepParams(flow, iss)
 	validateFlowDataKeys(flow, iss)
 	validateCredentialEndpointPairing(flow, iss)
 	validateExamples(flow, iss)

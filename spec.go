@@ -251,6 +251,19 @@ type rawSpec struct {
 		MessageFormat string   `json:"messageFormat"`
 		Suggestion    string   `json:"suggestion"`
 	} `json:"mcpStepParams"`
+	// NexusStepParams feeds nexus_step_param_unread (AIgentFlow v2.1055.0): the
+	// query keys a nexus://agent/run step reads, derived by the reference from its
+	// executor schema.
+	NexusStepParams struct {
+		Code          string            `json:"code"`
+		KnownParams   []string          `json:"knownParams"`
+		GateParams    []string          `json:"gateParams"`
+		ReadSuffixes  []string          `json:"readSuffixes"`
+		Hints         map[string]string `json:"hints"`
+		EnginePrefix  string            `json:"enginePrefix"`
+		MessageFormat string            `json:"messageFormat"`
+		Suggestion    string            `json:"suggestion"`
+	} `json:"nexusStepParams"`
 	// HumanAnswerField feeds human_answer_field (AIgentFlow v2.878.0): the key set
 	// every human answer door commits, what makes a top-level step a human answer
 	// step, and the finding texts (%q is strconv.Quote, as in the reference).
@@ -433,6 +446,10 @@ var (
 	aiStepOpenOperations set
 	// mcpStepKnownParams feeds mcp_step_param_unread.
 	mcpStepKnownParams set
+	// nexusStepKnownParams / nexusRefusedAgentKeys feed nexus_step_param_unread;
+	// a refused key is named by atlas_param_refused, not twice.
+	nexusStepKnownParams  set
+	nexusRefusedAgentKeys set
 
 	// removedSchemes / removedAIParams are the executor schemes and ai:// query
 	// keys AIgentFlow no longer runs.
@@ -524,6 +541,8 @@ func init() {
 	aiStepKnownParams = newSet(spec.AIStepParams.KnownParams)
 	aiStepOpenOperations = newSet(spec.AIStepParams.OpenOperations)
 	mcpStepKnownParams = newSet(spec.MCPStepParams.KnownParams)
+	nexusStepKnownParams = newSet(append(append([]string{}, spec.NexusStepParams.KnownParams...), spec.NexusStepParams.GateParams...))
+	nexusRefusedAgentKeys = newSet(spec.AtlasExecutor.ParamRefused.AgentKeys)
 	functionOperations = newSet(spec.FunctionOperations.Operations)
 	atlasCapabilityRefRe = regexp.MustCompile(spec.AtlasExecutor.CapabilityRefPattern)
 	catalogSegmentRe = regexp.MustCompile(spec.CatalogFlow.SegmentPattern)

@@ -1,0 +1,47 @@
+aigentflow_version: '2.0.0'
+name: nexus-step-params-read
+version: '1.0.0'
+description: >-
+  Keys that must never raise nexus_step_param_unread: every declared parameter, an
+  engine-internal _ key, a judge key of the quality gate, a tool's own arguments on nexus://capability/<ref>
+  (whatever they are called), and an aiv:// step carrying the same key.
+start: ask
+steps:
+  ask:
+    executor: nexus://agent/run
+    query:
+      agent: '@acme/reporter'
+      prompt_template: 'Summarise {{ .topic }}.'
+      inputs:
+        topic: 'the week'
+        temperature: 'cold'
+      mosaic: '@acme/basics'
+      model:
+        provider: anthropic
+        model: claude-sonnet-5
+      capabilities: [web_search]
+      files: ['artifact:a1_x']
+      skills: ['@acme/house-style']
+      flow_name: 'Weekly'
+      _internal: 1
+      mistral_api_key: '{{ .query.key }}'
+    quality_gate:
+      rubric: 'Is it a summary?'
+      provider: mistral
+    next:
+      default: tool
+  tool:
+    executor: nexus://capability/web_search
+    query:
+      query: 'screws'
+      tools: 'hand tools'
+      temperature: 20
+    next:
+      default: other
+  other:
+    executor: aiv://acme/reporter
+    query:
+      prompt: 'Hello'
+      tools: 'hand tools'
+    next:
+      default: null

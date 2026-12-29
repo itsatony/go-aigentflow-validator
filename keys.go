@@ -257,6 +257,7 @@ const (
 	codeTemplateDefaultReversed = "template_default_reversed"
 	codeAIStepParamUnread       = "ai_step_param_unread"
 	codeMCPStepParamUnread      = "mcp_step_param_unread"
+	codeNexusStepParamUnread    = "nexus_step_param_unread"
 
 	// v0.24.0 — AIgentFlow v2.878.0: a human step's answer read under a key no door commits.
 	codeHumanAnswerField = "human_answer_field" // VALIDATION_CODE_HUMAN_ANSWER_FIELD
